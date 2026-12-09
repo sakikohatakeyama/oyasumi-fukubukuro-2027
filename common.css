@@ -179,3 +179,30 @@ img { display: block; max-width: 100%; height: auto; }
   body { background: #fff; }
   .wrap { box-shadow: none; }
 }
+
+/* ---------- 12/9 追加：商品説明・全部届く・特集リンク ---------- */
+.item__more { padding: 0 0 16px; border-bottom: 1px solid var(--gold-line); margin-top: -6px; }
+.item + .item__more, .item:has(+ .item__more) { border-bottom: 0; }
+.item__desc { font-size: 15px; line-height: 1.8; }
+.item__dl { margin-top: 8px; background: var(--paper); border-top: 1px solid var(--gold-line); }
+.blk--cream .item__dl { background: #fff; }
+.item__dl div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--gold-line); font-size: 13px; line-height: 1.55; }
+.item__dl dt { color: var(--gold-t); font-weight: 700; }
+.allA { margin-top: 22px; padding: 18px 12px 16px; background: var(--red-bg); color: #FFF8EE; text-align: center; }
+.allA__ttl { font-size: 19px; font-weight: 800; letter-spacing: .06em; }
+.allA__ttl b { color: var(--gold-p); font-size: 26px; }
+.allA__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; margin-top: 12px; }
+.allA__grid li { position: relative; width: 86px; font-size: 11px; line-height: 1.35; font-weight: 700; }
+.allA__grid--3 li { width: 84px; }
+.allA__grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); margin-bottom: 4px; }
+.allA__grid li + li::before { content: "+"; position: absolute; left: -15px; top: 30px; font-size: 20px; font-weight: 800; color: var(--gold-p); }
+.allA__grid--5 li:nth-child(4)::before { display: none; }
+.allA__eq { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(227,194,122,.6); font-size: 13px; line-height: 1.6; }
+.allA__eq s { opacity: .85; }
+.allA__eq b { display: inline-block; font-size: 30px; color: #fff; line-height: 1.1; font-family: "Num", sans-serif; }
+.allA__eq b small { font-size: 15px; font-family: "Hiragino Sans", sans-serif; }
+.allA__eq i { font-style: normal; display: inline-block; margin-left: 4px; padding: 0 8px; background: var(--gold); color: var(--red-d); font-weight: 800; font-size: 14px; vertical-align: 5px; }
+.tlink { display: block; text-decoration: none; text-align: center; padding: 22px 16px; background: var(--red-bg); color: #fff; border: 2px solid var(--gold); }
+.tlink__en { display: block; font-size: 12px; color: var(--gold-p); }
+.tlink__t { display: block; margin-top: 4px; font-size: 19px; font-weight: 800; }
+.tlink__go { display: inline-block; margin-top: 12px; padding: 7px 22px; background: #FFF8EE; color: var(--red-d); font-size: 15px; font-weight: 800; border-radius: 999px; }
