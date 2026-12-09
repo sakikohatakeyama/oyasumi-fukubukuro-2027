@@ -1,0 +1,192 @@
+@charset "UTF-8";
+/* 新春福袋2027 商品ページ 共通（王様：赤×白×金のパリッと版 ／ MOGU：.t-mogu で可愛い版）。スマホファースト・動きなし */
+@font-face { font-family: "Num"; src: url("fonts/Jost-SemiBold.ttf"); font-weight: 600 900; }
+@font-face { font-family: "Num"; src: url("fonts/Jost-Medium.ttf"); font-weight: 100 500; }
+
+:root {
+  --main: #E60012; --main-d: #B5000E; --acc: #D4A43C; --acc-l: #F6E3A8;
+  --bg: #FFFFFF; --bg2: #FFF6EC; --fvbg: #FFF8EF; --sun: #FFE0D8;
+  --ink: #1A1110; --sub: #6E5E57; --line: #EAD9C2;
+  --h: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+}
+.t-mogu {
+  --main: #FF6B5B; --main-d: #E2503F; --acc: #FFC23C; --acc-l: #FFE9AE;
+  --bg: #FFFFFF; --bg2: #FFF4E6; --fvbg: #FFF1DE; --sun: #CDEFE7;
+  --ink: #2E3550; --sub: #6B6F80; --line: #F1DCC4; --mint: #3FBFAE;
+  --h: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e4de; color: var(--ink); font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; font-size: 17px; line-height: 1.8; }
+.t-mogu body, body.t-mogu { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: 480px; margin: 0 auto; background: var(--bg); overflow: hidden; }
+.num { font-family: "Num", sans-serif; font-weight: 600; letter-spacing: -.01em; }
+.blk { position: relative; padding: 56px 20px 60px; background: var(--bg); }
+.blk--bg2 { background: var(--bg2); }
+.blk--main { background: var(--main); color: #fff; }
+
+/* 見出し */
+.h2 { text-align: center; margin-bottom: 30px; }
+.h2__en { display: inline-block; font-family: "Num", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .24em; color: var(--main); }
+.h2__ttl { margin-top: 4px; font-family: var(--h); font-weight: 800; font-size: 31px; line-height: 1.4; letter-spacing: .04em; }
+.h2__ttl em { font-style: normal; color: var(--main); }
+.h2::after { content: ""; display: block; width: 44px; height: 4px; margin: 14px auto 0; background: var(--acc); border-radius: 2px; }
+.blk--main .h2__en { color: var(--acc-l); }
+.blk--main .h2__ttl em { color: var(--acc-l); }
+
+/* ---------- FV：福袋から飛び出す ---------- */
+.fv { position: relative; padding: 26px 0 22px; text-align: center; background: var(--fvbg); overflow: hidden; }
+.fv::before { content: ""; position: absolute; left: 50%; top: 150px; width: 400px; height: 400px; margin-left: -200px; border-radius: 50%; background: var(--sun); }
+.fv > * { position: relative; }
+.fv__en { font-family: "Num", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .3em; color: var(--acc); }
+.fv__ttl { margin-top: 2px; font-family: var(--h); font-weight: 900; font-size: 62px; line-height: 1.12; letter-spacing: .02em; color: var(--main); }
+.fv__ttl small { display: inline-block; margin-bottom: 6px; padding: 2px 16px; border-radius: 999px; background: var(--main); color: #fff; font-size: 17px; font-weight: 800; letter-spacing: .2em; line-height: 1.6; }
+.bag { position: relative; width: 100%; aspect-ratio: 375 / 440; margin-top: -4px; }
+.bag svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bag__burst { position: absolute; left: 0; top: -1.8%; width: 100%; filter: drop-shadow(0 8px 10px rgba(80,0,8,.18)); }
+.bag__txt { position: absolute; left: 9%; right: 9%; top: 71%; bottom: 3%; display: flex; justify-content: center; align-items: center; color: #fff; }
+.bp { flex: 1; text-align: center; line-height: 1.1; }
+.bp + .bp { border-left: 1.5px solid rgba(255,255,255,.55); }
+.bp__lab { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #fff; color: var(--main); font-family: var(--h); font-size: 13px; font-weight: 800; }
+.bp__cnt { margin-top: 4px; font-family: var(--h); font-weight: 800; font-size: 15px; }
+.bp__cnt b { font-family: "Num", sans-serif; font-size: 26px; margin-right: 1px; }
+.bp__pr b { font-family: "Num", sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -.02em; }
+.bp__pr span { font-family: var(--h); font-weight: 800; font-size: 18px; }
+.bag__txt .bp:only-child .bp__pr b { font-size: 64px; }
+.bag__txt .bp:only-child .bp__cnt { font-size: 19px; } .bag__txt .bp:only-child .bp__cnt b { font-size: 34px; }
+.fv__date { margin-top: 8px; font-family: var(--h); font-weight: 800; font-size: 17px; color: var(--ink); }
+.fv__date b { font-family: "Num", sans-serif; font-size: 30px; color: var(--main); }
+.fv__date span { display: inline-block; margin-left: 8px; padding: 0 10px; border: 2px solid var(--main); border-radius: 4px; color: var(--main); font-size: 14px; line-height: 1.6; vertical-align: 3px; }
+
+/* ---------- 価格（相当が→この価格） ---------- */
+.pc { background: #fff; color: var(--ink); border-radius: 10px; overflow: hidden; text-align: center; box-shadow: 0 6px 0 rgba(0,0,0,.12); }
+.pc + .pc { margin-top: 22px; }
+.pc__hd { padding: 10px 0 8px; background: var(--ink); color: #fff; font-family: var(--h); font-weight: 800; font-size: 20px; letter-spacing: .06em; }
+.t-mogu .pc__hd { background: var(--mint); }
+.pc__hd b { font-family: "Num", sans-serif; font-size: 30px; color: var(--acc-l); margin: 0 2px; vertical-align: -2px; }
+.pc__body { padding: 16px 14px 20px; }
+.pc__items { font-size: 14px; font-weight: 700; line-height: 1.6; color: var(--sub); }
+.pc__tot { margin-top: 10px; font-weight: 800; font-size: 15px; line-height: 1.3; }
+.pc__tot small { display: block; font-size: 12px; color: var(--sub); }
+.pc__tot s { font-family: "Num", sans-serif; font-size: 34px; text-decoration-thickness: 3px; text-decoration-color: var(--main); }
+.pc__dn { width: 0; height: 0; margin: 6px auto 2px; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 16px solid var(--acc); }
+.pc__pr { display: flex; align-items: center; justify-content: center; gap: 8px; line-height: 1; white-space: nowrap; color: var(--main); }
+.pc__pr b { font-family: "Num", sans-serif; font-weight: 600; font-size: 92px; letter-spacing: -.03em; }
+.pc__pr span { font-family: var(--h); font-weight: 900; font-size: 28px; align-self: flex-end; margin-bottom: 12px; }
+.pc__off { flex: none; width: 74px; height: 74px; border-radius: 50%; background: var(--acc); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; line-height: 1; }
+.pc__off b { font-family: "Num", sans-serif; font-size: 32px; } .pc__off b small { font-size: 16px; }
+.pc__tax { margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--sub); }
+.pc__note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--sub); text-align: left; }
+
+/* ---------- セット：全部届く ---------- */
+.seth { text-align: center; }
+.seth__lab { display: inline-block; padding: 2px 18px; border-radius: 999px; background: #fff; color: var(--main); font-family: var(--h); font-weight: 900; font-size: 18px; }
+.seth__cnt { margin-top: 6px; font-family: var(--h); font-weight: 900; font-size: 34px; line-height: 1; }
+.seth__cnt b { font-family: "Num", sans-serif; font-weight: 600; font-size: 120px; letter-spacing: -.03em; vertical-align: -14px; margin-right: 4px; color: var(--acc-l); }
+.t-mogu .seth__cnt b { color: #fff; }
+.seth__cap { margin-top: 18px; font-family: var(--h); font-weight: 800; font-size: 22px; }
+.all { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
+.all li { position: relative; width: calc(33.3% - 6px); background: #fff; border-radius: 10px; padding: 8px 4px 8px; color: var(--ink); text-align: center; }
+.all--2 li, .all--4 li { width: calc(50% - 4px); }
+.all li img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.all__no { position: absolute; left: 6px; top: 6px; width: 26px; height: 26px; border-radius: 50%; background: var(--main); color: #fff; font-family: "Num", sans-serif; font-size: 16px; line-height: 26px; }
+.all__nm { margin-top: 2px; font-family: var(--h); font-weight: 800; font-size: 13px; line-height: 1.35; min-height: 35px; display: flex; align-items: center; justify-content: center; }
+.all__yen { font-size: 12px; font-weight: 700; color: var(--sub); }
+.seth + .pc, .all + .pc { margin-top: 22px; }
+
+/* ---------- アイテム（2025年版のボリューム） ---------- */
+.itm { padding: 48px 20px 52px; background: var(--bg); }
+.itm:nth-of-type(even) { background: var(--bg2); }
+.itm__hd { display: flex; align-items: center; gap: 12px; }
+.itm__no { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--main); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.itm__no small { font-family: "Num", sans-serif; font-size: 11px; letter-spacing: .16em; color: var(--acc-l); }
+.itm__no b { font-family: "Num", sans-serif; font-size: 32px; font-weight: 600; margin-top: 1px; }
+.itm__catch { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.itm__catch span { display: inline-block; padding: 2px 10px; background: var(--main); color: #fff; font-family: var(--h); font-weight: 800; font-size: 17px; line-height: 1.5; }
+.t-mogu .itm__catch span { border-radius: 6px; }
+.itm__name { margin-top: 18px; font-family: var(--h); font-weight: 900; font-size: 34px; line-height: 1.3; letter-spacing: .02em; }
+.itm__name small { display: block; margin-top: 4px; font-size: 18px; font-weight: 800; color: var(--main); }
+.itm__cut { position: relative; margin: 14px -4px 0; padding: 10px 0; }
+.itm__cut img { width: 100%; max-height: 330px; object-fit: contain; filter: drop-shadow(0 12px 12px rgba(40,10,0,.18)); }
+.itm__fuki { position: absolute; right: 0; top: 0; width: 112px; height: 112px; border-radius: 50%; background: #fff; border: 2px solid var(--main); color: var(--main);
+  display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--h); font-weight: 800; font-size: 14px; line-height: 1.45; }
+.itm__yen { margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; padding: 10px 2px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.itm__yen span { font-size: 15px; font-weight: 800; }
+.itm__yen b { font-family: "Num", sans-serif; font-size: 36px; font-weight: 600; color: var(--main); line-height: 1; }
+.itm__yen b i { font-style: normal; font-family: var(--h); font-size: 17px; font-weight: 800; }
+.itm__yen .ns { font-family: var(--h); font-size: 22px; font-weight: 900; }
+.itm__photo { margin: 22px -20px 0; width: calc(100% + 40px); max-width: none; aspect-ratio: 4 / 3; object-fit: cover; }
+.itm__desc { margin-top: 16px; font-size: 18px; line-height: 1.85; font-weight: 500; }
+.itm__spec { margin-top: 14px; background: #fff; border-radius: 8px; padding: 4px 14px; }
+.itm:nth-of-type(odd) .itm__spec { background: var(--bg2); }
+.itm__spec div { display: grid; grid-template-columns: 70px 1fr; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+.itm__spec div:last-child { border-bottom: 0; }
+.itm__spec dt { font-weight: 800; color: var(--main); }
+.swatch { margin-top: 14px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.swatch img { width: 100%; border-radius: 6px; }
+.sum { padding: 26px 20px 30px; text-align: center; background: var(--ink); color: #fff; }
+.t-mogu .sum { background: var(--mint); }
+.sum p { font-family: var(--h); font-weight: 800; font-size: 16px; }
+.sum b { font-family: "Num", sans-serif; font-size: 40px; color: var(--acc-l); }
+.t-mogu .sum b { color: #fff; }
+.sum small { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,.85); text-align: left; }
+
+/* ---------- 比較・注文・案内・注意・リンク ---------- */
+.cmp { width: 100%; border-collapse: collapse; background: #fff; font-size: 16px; text-align: center; border-radius: 10px; overflow: hidden; }
+.cmp th, .cmp td { padding: 11px 6px; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.cmp thead th { background: var(--main); color: #fff; font-family: var(--h); font-size: 20px; font-weight: 900; }
+.cmp thead th:first-child { background: var(--ink); }
+.cmp tbody th { width: 36%; text-align: left; padding-left: 12px; font-weight: 800; background: var(--bg2); white-space: nowrap; }
+.cmp .y { color: var(--main); font-weight: 900; } .cmp .n { color: #c9bbb0; }
+.cmp .pr { font-family: "Num", sans-serif; font-size: 22px; color: var(--main); line-height: 1.2; }
+.cmp .pr small { display: block; font-family: var(--h); font-size: 13px; font-weight: 800; }
+.steps li { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.steps li:first-child { border-top: 1px solid var(--line); }
+.steps .n { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--main); color: #fff; font-family: "Num", sans-serif; font-size: 24px; line-height: 44px; text-align: center; }
+.steps b { display: block; font-family: var(--h); font-size: 19px; font-weight: 800; line-height: 1.5; }
+.steps p { margin-top: 2px; font-size: 15.5px; line-height: 1.7; color: var(--sub); }
+.sel { margin-top: 10px; border: 1px solid #cdbfae; background: #fff; font-size: 14.5px; border-radius: 4px; overflow: hidden; }
+.sel div { padding: 7px 12px; border-top: 1px solid #e7ddd0; }
+.sel div:first-child { border-top: 0; background: #f3eee8; font-size: 12.5px; color: var(--sub); }
+.info div { display: grid; grid-template-columns: 90px 1fr; gap: 10px; padding: 15px 2px; border-bottom: 1px solid rgba(255,255,255,.35); }
+.info div:first-child { border-top: 1px solid rgba(255,255,255,.35); }
+.info dt { font-weight: 800; font-size: 16px; color: var(--acc-l); }
+.t-mogu .info dt { color: #fff; opacity: .85; }
+.info dd { font-size: 18px; line-height: 1.6; font-weight: 800; }
+.info dd small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; opacity: .9; }
+.cau { background: #fff; border-radius: 10px; padding: 6px 18px; }
+.cau li { position: relative; padding: 12px 0 12px 20px; border-bottom: 1px dashed var(--line); font-size: 16px; line-height: 1.7; }
+.cau li:last-child { border-bottom: 0; }
+.cau li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 8px; height: 8px; border-radius: 50%; background: var(--main); }
+.lk { display: block; text-decoration: none; text-align: center; padding: 26px 16px 24px; background: #fff; color: var(--ink); border-radius: 10px; }
+.lk__en { display: block; font-family: "Num", sans-serif; font-size: 13px; letter-spacing: .24em; color: var(--main); }
+.lk__t { display: block; margin-top: 4px; font-family: var(--h); font-size: 25px; font-weight: 900; }
+.lk__s { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--sub); }
+.lk__go { display: inline-block; margin-top: 14px; padding: 10px 30px; background: var(--main); color: #fff; font-size: 16px; font-weight: 800; border-radius: 999px; }
+.foot { margin-top: 18px; font-size: 12px; line-height: 1.7; opacity: .9; }
+.pack { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pack img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; background: #fff; }
+.cap { margin-top: 12px; font-size: 13.5px; line-height: 1.7; color: var(--sub); text-align: center; }
+.blk--main .cap { color: rgba(255,255,255,.9); }
+/* 12/10 調整 */
+.fv { padding-top: 18px; }
+.fv__ttl { font-size: 58px; }
+.fv__ttl small { margin-bottom: 2px; }
+.bag { margin-top: -46px; }
+.fv::before { top: 120px; }
+.t-mogu .fv__ttl .m1 { color: var(--ink); }
+.bp__pr b { font-size: 42px; }
+.pc__body { position: relative; }
+.pc__pr { gap: 2px; }
+.pc__pr b { font-size: 84px; }
+.pc__off { position: absolute; right: 10px; top: 56px; width: 70px; height: 70px; transform: none; }
+.seth__cap { font-size: 20px; line-height: 1.5; }
+.itm__name { font-size: 30px; }
+.pc__pr .pc__off b { font-size: 30px; letter-spacing: 0; }
+.pc__pr .pc__off b small { font-size: 15px; }
+.pc__off { top: 12px; right: 12px; z-index: 2; }
+.pc__items { padding: 0 64px; }
+.t-mogu .bag { margin-top: -18px; }
+.t-mogu .bag { margin-top: 0; }

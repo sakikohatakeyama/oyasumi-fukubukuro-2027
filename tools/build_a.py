@@ -98,6 +98,37 @@ def plate_col(st):
             f'<p class="plate__tot"><small>中身の通常価格の合計</small><s>{st["total"]}円</s><span>相当が</span></p><i class="dn"></i>'
             f'<p class="plate__pr"><b>{st["price"]}</b><span>円</span></p><span class="plate__off"><b>{st["off"]}</b>%OFF</span></div>')
 
+def bag(theme, burst, alt, txt):
+    if theme == 'king':
+        body, body_d, rim, inner, cord, cord_d, dots = '#E60012', '#B8000E', '#FF2B39', '#7A0009', '#E2B95A', '#A9822F', ''
+    else:
+        body, body_d, rim, inner, cord, cord_d = '#FF7F6E', '#E9604F', '#FF9A8B', '#B9473A', '#FFC93C', '#E0A410'
+        dots = ''.join(f'<circle cx="{x}" cy="{y}" r="7" fill="#fff" opacity=".9"/>' for x, y in
+                       [(70,300),(118,276),(258,276),(306,300),(46,350),(330,350),(92,410),(284,410),(140,428),(236,428),(188,272)])
+    back = (f'<svg class="bag__back" viewBox="0 0 375 440" aria-hidden="true">'
+            f'<path d="M78 214 C120 176 256 176 298 214 C256 200 120 200 78 214Z" fill="{rim}"/>'
+            f'<ellipse cx="188" cy="214" rx="104" ry="17" fill="{inner}"/></svg>')
+    folds = ''.join(f'<path d="M{x1} {y1} Q{(x1+x2)/2+4} {(y1+y2)/2} {x2} 250" stroke="{body_d}" stroke-width="2" fill="none" opacity=".55"/>'
+                    for x1, y1, x2 in [(112,226,156),(140,236,166),(188,242,188),(236,236,210),(264,226,220)])
+    front = (f'<svg class="bag__front" viewBox="0 0 375 440" aria-hidden="true">'
+             f'<path d="M150 250 C40 262 14 340 30 392 C44 428 110 438 188 438 C266 438 332 428 346 392 C362 340 336 262 226 250Z" fill="{body}"/>'
+             f'<path d="M226 250 C336 262 362 340 346 392 C332 428 266 438 220 438 C290 420 318 380 312 330 C306 288 270 262 226 250Z" fill="{body_d}" opacity=".7"/>'
+             f'<path d="M150 250 C86 258 52 300 46 344 C70 300 108 272 160 262Z" fill="#fff" opacity=".16"/>'
+             f'{dots}'
+             f'<path d="M78 214 C114 238 156 244 188 244 C220 244 262 238 298 214 L276 234 C254 246 238 250 228 254 L148 254 C138 250 122 246 100 234Z" fill="{rim}"/>{folds}'
+             f'<rect x="140" y="246" width="96" height="13" rx="6.5" fill="{cord}"/>'
+             f'<path d="M188 252 C160 226 138 236 146 252 C150 264 172 262 188 252Z M188 252 C216 226 238 236 230 252 C226 264 204 262 188 252Z" fill="{cord}" stroke="{cord_d}" stroke-width="1.5"/>'
+             f'<path d="M184 256 C178 276 170 290 162 300 M192 256 C198 276 206 290 214 300" stroke="{cord}" stroke-width="5" stroke-linecap="round" fill="none"/>'
+             f'<circle cx="162" cy="302" r="6" fill="{cord}"/><circle cx="214" cy="302" r="6" fill="{cord}"/>'
+             f'<circle cx="188" cy="253" r="8" fill="{cord}" stroke="{cord_d}" stroke-width="1.5"/></svg>')
+    return (f'<div class="bag bag--{theme}">{back}<img class="bag__burst" src="images/{burst}" alt="{alt}">{front}'
+            f'<div class="bag__txt">{txt}</div></div>')
+
+def bag_price(st, lab=True):
+    l = f'<span class="bp__lab">{st["label"]}</span>' if lab else ''
+    return (f'<div class="bp">{l}<p class="bp__cnt"><b>{st["count"]}</b>点セット</p>'
+            f'<p class="bp__pr"><b>{st["price"]}</b><span>円</span></p></div>')
+
 def fv2_set(st):
     lab = '' if st['key'] == 'M' else f'<span class="fs__lab">{st["label"]}</span>'
     return (f'<div class="fs">{lab}<p class="fs__cnt"><b>{st["count"]}</b>点セット</p>'
@@ -185,13 +216,11 @@ def build_osama():
     A, B = KING_SETS
     I = KING_ITEMS
     h = head('王様の福袋 2027｜商品ページ（A案）')
-    h += f'''<section class="blk maku ichi fv2" id="fv">{fv_deco()}
- <p class="fv__en">謹賀新年　2027</p>
- <p class="fv__sub">新春福袋</p>
- <h1 class="fv__ttl">王様の福袋</h1>
- <div class="fv2__hero"><img src="images/hero_osama.png" alt="王様の福袋に入る抱き枕・骨盤クッション・ネックピローなど"><span class="fv__gs">迎<br>春</span><span class="fv__seal">数量<br>限定</span></div>
- <div class="fv2__sets">{fv2_set(A)}{fv2_set(B)}</div>
- <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート　｜　数量限定</p>
+    h += f'''<section class="blk fv3 fv3--king" id="fv">
+ <p class="fv3__en">HAPPY NEW YEAR 2027</p>
+ <h1 class="fv3__ttl"><small>新春福袋</small>王様の福袋</h1>
+ {bag("king", "burst_osama.png", "福袋から飛び出す王様の抱き枕・骨盤クッション・アイピロー・ネックピロー", bag_price(A) + bag_price(B))}
+ <p class="fv3__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート<span>数量限定</span></p>
 </section>
 <section class="blk maku ichi fv" id="price">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}
  <p class="ribbon">A・B <b>2</b>つの福袋から選べる</p>
@@ -229,13 +258,11 @@ def build_osama():
 def build_mogu():
     S, I = MOGU_SET, MOGU_ITEMS
     h = head('MOGU 福袋 2027｜商品ページ（A案）')
-    h += f'''<section class="blk maku ichi fv2" id="fv">{fv_deco()}
- <p class="fv__en">謹賀新年　2027</p>
- <p class="fv__sub">新春福袋</p>
- <h1 class="fv__ttl" style="font-size:52px">MOGU 福袋</h1>
- <div class="fv2__hero fv2__hero--m"><img src="images/hero_mogu.png" alt="MOGU 福袋に入るクッションなど5点"><span class="fv__gs">迎<br>春</span><span class="fv__seal">数量<br>限定</span></div>
- <div class="fv2__sets fv2__sets--one">{fv2_set(S)}</div>
- <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート　｜　数量限定</p>
+    h += f'''<section class="blk fv3 fv3--mogu" id="fv">
+ <p class="fv3__en">HAPPY NEW YEAR 2027</p>
+ <h1 class="fv3__ttl"><small>新春福袋</small>MOGU 福袋</h1>
+ {bag("mogu", "burst_mogu.png", "福袋から飛び出すMOGUのクッション5点", bag_price(S, False))}
+ <p class="fv3__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート<span>数量限定</span></p>
 </section>
 <section class="blk maku ichi fv" id="price">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}
  <p class="ribbon"><b>5</b>点まとめて届く福袋</p>
