@@ -365,3 +365,106 @@ img { display: block; max-width: 100%; }
 .fv2__hero--m img { width: 100%; }
 .fv2 { padding-top: 14px; }
 .fv2__hero:not(.fv2__hero--m) + .fv2__sets { margin-top: -38px; }
+
+/* ===================================================================
+   12/10 上品版：飾りを減らす。平らな赤・細い金線・見出しは明朝・グラデーションなし
+   =================================================================== */
+:root { --aka: #D4141E; --aka-d: #B50F18; --aka-dd: #8C0A12; --kin: #CDA85A; --kin-l: #EBD49A; --kin-d: #A27C34; --mc: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.maku { background: radial-gradient(ellipse 80% 55% at 50% 38%, #E2262F 0%, #D4141E 55%, #C1101A 100%); color: #fff; }
+.maku::after, .ichi::before, .ichi::after { display: none; }
+.maku > .deco, .deco--cl, .deco--sp, .hinode, .eda, .mt { display: none; }
+.maku > .sei { display: none; }
+.fv2 > .sei { display: block; opacity: .16; }
+/* 細い金の二重線の枠（赤いセクション） */
+.maku { box-shadow: inset 0 0 0 12px transparent; }
+.maku::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(205,168,90,.9); outline: 1px solid rgba(205,168,90,.45); outline-offset: -5px; pointer-events: none; z-index: 0; }
+/* 見出し：明朝・平らな色 */
+.fh__en { font-size: 12px; letter-spacing: .4em; font-weight: 500; }
+.fh__ttl { font-family: var(--mc); font-weight: 600; font-size: 26px; letter-spacing: .1em; color: var(--sumi); }
+.fh__ttl em { color: var(--aka); }
+.maku .fh__en { color: var(--kin-l); }
+.maku .fh__ttl, .maku .fh__ttl em { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; filter: none; }
+.fh__deco i { width: 34px; }
+.fh__deco svg { width: 16px; height: 16px; }
+/* FV */
+.fv__en { font-family: "Cg", serif; font-weight: 500; font-size: 12px; letter-spacing: .42em; color: var(--kin-l); }
+.fv__en::before, .fv__en::after { width: 22px; background: var(--kin); }
+.fv__sub { font-family: var(--mc); font-weight: 600; font-size: 15px; letter-spacing: .5em; color: var(--kin-l); margin-top: 8px; }
+.fv__ttl, .fv2 .fv__ttl { font-family: var(--mc); font-weight: 600; font-size: 52px; letter-spacing: .08em; line-height: 1.2; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; filter: none; }
+.fv2 { padding-top: 32px; }
+.fv2__hero { margin-top: 0; }
+.fv2__hero img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10%, #000 94%, transparent 100%); filter: drop-shadow(0 12px 14px rgba(90,0,6,.3)); }
+.fv2__hero--m img { -webkit-mask-image: none; }
+.fv__seal, .fv__gs { width: 62px; height: 62px; background: transparent; border: 1px solid var(--kin-l); box-shadow: none; color: #fff;
+  font-family: var(--mc); font-weight: 600; font-size: 14px; line-height: 1.35; }
+.fv2__hero .fv__seal { right: 26px; top: -4px; } .fv2__hero .fv__gs { left: 26px; top: -4px; }
+.fv2__sets, .fv2__hero:not(.fv2__hero--m) + .fv2__sets, .fv2__hero--m + .fv2__sets { margin: -8px 30px 0; gap: 0; align-items: flex-end; }
+.fs { background: none; box-shadow: none; border-radius: 0; color: #fff; padding: 0 10px; max-width: none; }
+.fs + .fs { border-left: 1px solid rgba(235,212,154,.7); }
+.fs__lab { background: none; padding: 0; font-family: var(--mc); font-weight: 600; font-size: 13px; letter-spacing: .14em; color: var(--kin-l); }
+.fs__cnt { font-family: var(--mc); font-weight: 600; font-size: 14px; color: var(--kin-l); }
+.fs__cnt b { font-size: 24px; vertical-align: -1px; }
+.fs__lab + .fs__cnt { display: inline; margin-left: 6px; }
+.fs__pr { color: #fff; margin-top: 2px; }
+.fs__pr b { font-size: 50px; }
+.fv2__sets--one .fs__pr b { font-size: 64px; }
+.fs__pr span { font-family: var(--mc); font-weight: 600; font-size: 17px; }
+.fv2__date { font-family: var(--mc); font-weight: 600; font-size: 14px; letter-spacing: .12em; color: #fff; margin-top: 12px; }
+.fv2__date b { color: #fff; font-size: 26px; font-weight: 500; }
+/* リボン → 細い金線にはさんだ明朝 */
+.ribbon { clip-path: none; background: none; margin: 0 6px; padding: 10px 0; color: #fff; font-family: var(--mc); font-weight: 600; font-size: 18px; letter-spacing: .12em;
+  border-top: 1px solid var(--kin); border-bottom: 1px solid var(--kin); }
+.ribbon b { color: var(--kin-l); font-size: 26px; }
+.fv__lead { font-family: var(--mc); font-weight: 600; font-size: 17px; letter-spacing: .06em; line-height: 1.75; }
+.fv__lead b { color: var(--kin-l); }
+/* 価格の箱：白・細い金の二重線 */
+.plate, .eq .plate { background: #fff; box-shadow: none; border: 1px solid var(--kin); outline: 1px solid var(--kin); outline-offset: 3px; margin: 22px 6px 0; }
+.plate__lab { background: none; color: var(--aka); border: 1px solid var(--aka); font-family: var(--mc); font-weight: 600; padding: 0 12px; }
+.plate__cnt { font-family: var(--mc); font-weight: 600; color: var(--sumi); }
+.plate__cnt b { color: var(--sumi); }
+.plate__off, .fan__off { background: none; color: var(--aka); border: 1px solid var(--aka); border-radius: 0; padding: 0 12px; }
+.dn { border-top-color: var(--kin); }
+.fdate b { font-weight: 500; }
+.fdate small, .fv__start { font-family: var(--mc); font-weight: 600; }
+.chips li { background: none; border-color: rgba(235,212,154,.8); font-weight: 600; }
+/* 扇 → 白いカード */
+.fan { aspect-ratio: auto; margin: 0; background: #fff; border: 1px solid var(--kin); outline: 1px solid var(--kin); outline-offset: 3px; padding: 20px 12px 18px; }
+.fan > svg { display: none; }
+.fan__in { position: static; }
+.fan .maru, .maru { box-shadow: none; border: 1px solid var(--aka); background: #fff; color: var(--aka); font-weight: 600; }
+.fan__cnt { font-family: var(--mc); font-weight: 600; color: var(--sumi); }
+.fan__cnt b { color: var(--sumi); }
+.fanlist { margin: 16px 8px 0; }
+.fanlist li { font-family: var(--mc); font-weight: 600; font-size: 15px; }
+.fanlist svg { width: 13px; height: 13px; }
+/* セット見出し */
+.seth .maru { width: 62px; height: 62px; font-size: 44px; border: 1px solid var(--kin-l); background: transparent; color: #fff; box-shadow: none; }
+.seth__set { font-size: 28px; font-weight: 500; }
+.seth__cnt { font-family: var(--mc); font-weight: 600; font-size: 26px; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; filter: none; }
+.seth__cnt b { font-size: 84px; font-weight: 500; vertical-align: -10px; }
+.seth__cap { font-family: var(--mc); font-weight: 600; font-size: 14px; color: #F8E8D0; }
+/* ステージ → 台なし、丸写真を並べる */
+.podium { display: none; }
+.tier__items { margin-bottom: 0; }
+.tier + .tier { margin-top: 18px; }
+.tier__items .ph { background: var(--kin-l); padding: 2px; box-shadow: none; }
+.tier__items .no { background: #fff; color: var(--aka); border: 1px solid var(--kin); }
+.tier__items .nm { text-shadow: none; font-weight: 700; }
+.eq__off { background: #fff; color: var(--aka); box-shadow: none; border: 1px solid var(--aka); }
+.eq__dn { border-top-color: var(--kin); }
+/* カード・その他 */
+.card { box-shadow: none; outline: 1px solid var(--kin); outline-offset: 3px; margin: 0 4px; }
+.card__no { background: #fff; color: var(--aka); box-shadow: none; border: 1px solid var(--aka); }
+.card__no small { color: var(--aka); }
+.card__name { font-family: var(--mc); font-weight: 600; font-size: 21px; letter-spacing: .04em; }
+.items__hd p { font-family: var(--mc); font-weight: 600; }
+.fcmp thead th { font-family: var(--mc); font-weight: 600; border-bottom: 0; }
+.fsteps .maru { box-shadow: none; }
+.flink { outline: 1px solid var(--kin); }
+.flink__t { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; font-family: var(--mc); font-weight: 600; }
+.flink__go { background: #fff; color: var(--aka); border-radius: 0; font-weight: 700; }
+.fcau svg { width: 11px; height: 11px; top: 17px; }
+.fv2__hero .fv__seal, .fv2__hero .fv__gs { display: none; }
+.eq__price b { font-size: 72px; }
+.eq__price { white-space: nowrap; }
+.eq__pr { gap: 8px; }

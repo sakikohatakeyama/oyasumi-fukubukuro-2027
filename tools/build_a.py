@@ -191,7 +191,7 @@ def build_osama():
  <h1 class="fv__ttl">王様の福袋</h1>
  <div class="fv2__hero"><img src="images/hero_osama.png" alt="王様の福袋に入る抱き枕・骨盤クッション・ネックピローなど"><span class="fv__gs">迎<br>春</span><span class="fv__seal">数量<br>限定</span></div>
  <div class="fv2__sets">{fv2_set(A)}{fv2_set(B)}</div>
- <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート</p>
+ <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート　｜　数量限定</p>
 </section>
 <section class="blk maku ichi fv" id="price">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}
  <p class="ribbon">A・B <b>2</b>つの福袋から選べる</p>
@@ -235,7 +235,7 @@ def build_mogu():
  <h1 class="fv__ttl" style="font-size:52px">MOGU 福袋</h1>
  <div class="fv2__hero fv2__hero--m"><img src="images/hero_mogu.png" alt="MOGU 福袋に入るクッションなど5点"><span class="fv__gs">迎<br>春</span><span class="fv__seal">数量<br>限定</span></div>
  <div class="fv2__sets fv2__sets--one">{fv2_set(S)}</div>
- <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート</p>
+ <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート　｜　数量限定</p>
 </section>
 <section class="blk maku ichi fv" id="price">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}
  <p class="ribbon"><b>5</b>点まとめて届く福袋</p>
