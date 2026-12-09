@@ -7,6 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C6"/><stop offset=".4" stop-color="#F0CF7E"/><stop offset=".62" stop-color="#C08B36"/><stop offset=".82" stop-color="#EFD188"/><stop offset="1" stop-color="#B4833A"/></linearGradient>
 <radialGradient id="fanbg" cx=".5" cy="1.6" r="1.6"><stop offset=".55" stop-color="#FFFDF7"/><stop offset="1" stop-color="#FBF1DD"/></radialGradient>
+<linearGradient id="seig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+<mask id="seim" maskUnits="userSpaceOnUse" x="-50" y="0" width="500" height="80"><rect x="-50" y="0" width="500" height="80" fill="url(#seig)"/></mask>
 </defs></svg>'''
 
 def ume(white=True, cls=''):
@@ -25,6 +27,34 @@ def cloud(cls=''):
 
 def spark(cls='', style=''):
     return f'<svg class="{cls}" style="{style}" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10Q1.4-1.4 10 0Q1.4 1.4 0 10Q-1.4 1.4-10 0Q-1.4-1.4 0-10Z" fill="#FFF0C0"/></svg>'
+
+def sei():
+    rows = ''
+    for j in range(8):
+        y = 12 + j * 10
+        off = 0 if j % 2 == 0 else 20
+        for i in range(-1, 11):
+            x = i * 40 + off
+            rows += (f'<circle cx="{x}" cy="{y}" r="20" fill="#D41A23" stroke="#FFE08A" stroke-width="1.4"/>'
+                     f'<circle cx="{x}" cy="{y}" r="14" fill="none" stroke="#FFE08A" stroke-width="1.4"/>'
+                     f'<circle cx="{x}" cy="{y}" r="8" fill="none" stroke="#FFE08A" stroke-width="1.4"/>')
+    return f'<svg class="deco sei" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g mask="url(#seim)">{rows}</g></svg>'
+
+def ume_eda(cls='', style=''):
+    fl = ''
+    for (x, y, sc) in [(40, 30, .5), (92, 58, .42), (128, 22, .36), (20, 78, .3)]:
+        fl += f'<g transform="translate({x} {y}) scale({sc})">' + ume(True).split('aria-hidden="true">', 1)[1].replace('</svg>', '') + '</g>'
+    buds = ''.join(f'<circle cx="{x}" cy="{y}" r="4.5" fill="#FF8FA0" stroke="#fff" stroke-width="1"/>' for x, y in [(150, 40), (70, 12), (112, 84)])
+    return (f'<svg class="{cls}" style="{style}" viewBox="0 0 170 100" aria-hidden="true">'
+            '<path d="M0 96 C40 80 60 64 92 58 S140 30 168 36 M60 66 C70 40 64 24 72 8 M98 56 C110 66 112 76 114 92" fill="none" stroke="#7A3A1A" stroke-width="4" stroke-linecap="round"/>'
+            f'{buds}{fl}</svg>')
+
+def matsu(cls='', style=''):
+    g = ''
+    for (cx, cy, rr) in [(40, 46, 30), (78, 34, 26), (110, 50, 24)]:
+        nd = ''.join(f'<line x1="{cx}" y1="{cy}" x2="{cx+rr*math.cos(math.radians(a)):.1f}" y2="{cy-rr*math.sin(math.radians(a)):.1f}"/>' for a in range(15, 170, 9))
+        g += f'<g stroke="#1E7A52" stroke-width="2.4" stroke-linecap="round">{nd}</g><path d="M{cx-rr} {cy}A{rr} {rr} 0 0 1 {cx+rr} {cy}" fill="none" stroke="url(#kg)" stroke-width="2"/>'
+    return f'<svg class="{cls}" style="{style}" viewBox="0 0 140 60" aria-hidden="true">{g}</svg>'
 
 def fan_svg():
     cx, cy, R, r = 180, 420, 410, 190
@@ -59,14 +89,19 @@ FOOT = '</div>\n</body>\n</html>\n'
 SWATCH = ''.join(f'<img src="images/m-hole-{c}.jpg" alt="">' for c in ['bk','br','cpk','lgn','nv','or','rbl','re','tbl','ye'])
 
 def fv_deco():
-    return (cloud('deco deco--cl l') + cloud('deco deco--cl r') +
+    return ('<span class="deco hinode"></span>' + sei() + cloud('deco deco--cl l') + cloud('deco deco--cl r') +
             spark('deco deco--sp', 'left:30px;top:150px') + spark('deco deco--sp', 'right:34px;top:250px;width:14px') +
             spark('deco deco--sp', 'left:40px;top:330px;width:12px') + spark('deco deco--sp', 'right:28px;top:120px;width:12px'))
 
 def plate_col(st):
     return (f'<div><span class="plate__lab">{st["label"]}</span><p class="plate__cnt"><b>{st["count"]}</b>点セット</p>'
-            f'<p class="plate__tot">中身の通常価格の合計<br><s>{st["total"]}円</s></p>'
+            f'<p class="plate__tot"><small>中身の通常価格の合計</small><s>{st["total"]}円</s><span>相当が</span></p><i class="dn"></i>'
             f'<p class="plate__pr"><b>{st["price"]}</b><span>円</span></p><span class="plate__off"><b>{st["off"]}</b>%OFF</span></div>')
+
+def fv2_set(st):
+    lab = '' if st['key'] == 'M' else f'<span class="fs__lab">{st["label"]}</span>'
+    return (f'<div class="fs">{lab}<p class="fs__cnt"><b>{st["count"]}</b>点セット</p>'
+            f'<p class="fs__pr"><b>{st["price"]}</b><span>円</span></p></div>')
 
 def fdate():
     return ('<div class="fdate"><div><b>1.1</b><small>（金）0:00</small></div><span class="arw"></span>'
@@ -75,7 +110,7 @@ def fdate():
 def fan(st, letter):
     return (f'<div class="fan">{fan_svg()}<div class="fan__in">'
             f'<div class="fan__top"><span class="maru">{letter}</span><p class="fan__cnt"><b>{st["count"]}</b>点セット</p></div>'
-            f'<p class="fan__tot">中身の通常価格の合計 <s>{st["total"]}円</s></p>'
+            f'<p class="fan__tot"><small>中身の通常価格の合計</small><s>{st["total"]}円</s><span>相当が</span></p><i class="dn"></i>'
             f'<p class="fan__pr"><b>{st["price"]}</b><span>円</span><small>（税込・送料無料）</small></p>'
             f'<span class="fan__off"><b>{st["off"]}</b>%OFF</span></div></div>')
 
@@ -102,7 +137,7 @@ def stage(st, items):
         out += f'<div class="tier {cls}"><ul class="tier__items">{lis}</ul><div class="podium"><div class="podium__top"></div><div class="podium__front"></div></div></div>'
     note = f'<p class="eq__note">※{st["note"]}</p>' if st['note'] else ''
     return (f'<div class="stage">{out}</div>'
-            f'<div class="eq"><div class="plate"><p class="eq__tot">中身の通常価格の合計 <s>{st["total"]}円</s></p><div class="eq__dn"></div>'
+            f'<div class="eq"><div class="plate"><p class="eq__tot"><small>中身の通常価格の合計</small><s>{st["total"]}円</s><span>相当が</span></p><div class="eq__dn"></div>'
             f'<div class="eq__pr"><span class="eq__off"><b>{st["off"]}<small>%</small></b>OFF</span>'
             f'<p class="eq__price"><b>{st["price"]}</b><span>円</span><small>（税込・送料無料）</small></p></div></div>{note}</div>')
 
@@ -111,7 +146,7 @@ def set_head(st, letter, cap, items):
     return (f'<section class="blk maku ichi" id="{st["key"]}-hd">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}'
             f'<div class="seth">{f"<div class=seth__row>{top}</div>" if top else ""}'
             f'<p class="seth__cnt"><b>{st["count"]}</b>点セット</p><p class="seth__cap">{cap}</p>'
-            f'<p class="ribbon">この<b>{st["count"]}</b>点が、ぜんぶ届いて</p></div>{stage(st, items)}</section>\n')
+            f'<p class="ribbon">この<b>{st["count"]}</b>点が、ぜんぶ届いて</p></div>{stage(st, items)}{sei()}</section>\n')
 
 def cards(st, items, swatch_key=None):
     n = len(st['items'])
@@ -133,7 +168,7 @@ def cards(st, items, swatch_key=None):
 
 def info():
     rows = ''.join(f'<div><dt>{a}</dt><dd>{b}{f"<small>{c}</small>" if c else ""}</dd></div>' for a, b, c in INFO)
-    return f'<section class="blk maku ichi" id="info">{fh("INFORMATION","販売のご案内")}<dl class="finfo">{rows}</dl></section>\n'
+    return f'<section class="blk maku ichi" id="info">{fh("INFORMATION","販売のご案内")}<dl class="finfo">{rows}</dl>{sei()}</section>\n'
 
 def caution(lst):
     lis = ''.join(f'<li>{ume(False)}{x}</li>' for x in lst)
@@ -142,7 +177,7 @@ def caution(lst):
 def link():
     return (f'<section class="blk maku ichi" id="link"><a class="flink" href="{TOKUSHU}"><span class="flink__en">HAPPY BAG 2027</span>'
             '<span class="flink__t">新春福袋2027 全7種</span><span class="flink__s">王様の福袋・MOGU 福袋・今治タオルの福袋（A・C・D）・THE PILLOW 福袋</span>'
-            f'<span class="flink__go">ラインナップを見る ›</span></a><p class="ffoot">{OFF_NOTE}</p></section>\n')
+            f'<span class="flink__go">ラインナップを見る ›</span></a><p class="ffoot">{OFF_NOTE}</p>{sei()}</section>\n')
 
 CHIPS = '<ul class="chips"><li>送料無料（離島も）</li><li>数量限定</li><li>1月4日（月）以降 順次発送</li></ul>'
 
@@ -150,23 +185,27 @@ def build_osama():
     A, B = KING_SETS
     I = KING_ITEMS
     h = head('王様の福袋 2027｜商品ページ（A案）')
-    h += f'''<section class="blk maku ichi fv" id="fv">{fv_deco()}
- <p class="fv__en">HAPPY NEW YEAR 2027</p>
+    h += f'''<section class="blk maku ichi fv2" id="fv">{fv_deco()}
+ <p class="fv__en">謹賀新年　2027</p>
  <p class="fv__sub">新春福袋</p>
  <h1 class="fv__ttl">王様の福袋</h1>
- <div class="fv__arch"><img src="images/o-fv.jpg" alt="王様の抱き枕を抱いてくつろぐ女性"><span class="fv__seal">数量<br>限定</span></div>
+ <div class="fv2__hero"><img src="images/hero_osama.png" alt="王様の福袋に入る抱き枕・骨盤クッション・ネックピローなど"><span class="fv__gs">迎<br>春</span><span class="fv__seal">数量<br>限定</span></div>
+ <div class="fv2__sets">{fv2_set(A)}{fv2_set(B)}</div>
+ <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート</p>
+</section>
+<section class="blk maku ichi fv" id="price">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}
  <p class="ribbon">A・B <b>2</b>つの福袋から選べる</p>
  <p class="fv__lead">王様シリーズが入った福袋。<br><b>3点</b>と<b>5点</b>、全部まとめて届きます</p>
  <div class="plate"><div class="plate__cols">{plate_col(A)}{plate_col(B)}</div></div>
  {fdate()}<p class="fv__start">2027年 販売スタート</p>
  {CHIPS}
- <p class="fv__note">価格はすべて税込です。</p>
+ <p class="fv__note">価格はすべて税込です。</p>{sei()}
 </section>
 <section class="blk maku ichi" id="pick">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}
  {fh("CHOOSE","AとB、<em>2つから</em><br>お選びください")}
  <div class="pick">{fan(A, "A")}{fanlist(A, I)}</div>
  <div class="pick">{fan(B, "B")}{fanlist(B, I)}</div>
- <p class="cap">お買い物かごの「福袋の種類」でAかBをお選びください。</p>
+ <p class="cap">お買い物かごの「福袋の種類」でAかBをお選びください。</p>{sei()}
 </section>
 '''
     h += set_head(A, 'A', '抱き枕（スリム）／骨盤クッション／アイピロー', I) + cards(A, I)
@@ -190,16 +229,20 @@ def build_osama():
 def build_mogu():
     S, I = MOGU_SET, MOGU_ITEMS
     h = head('MOGU 福袋 2027｜商品ページ（A案）')
-    h += f'''<section class="blk maku ichi fv" id="fv">{fv_deco()}
- <p class="fv__en">HAPPY NEW YEAR 2027</p>
+    h += f'''<section class="blk maku ichi fv2" id="fv">{fv_deco()}
+ <p class="fv__en">謹賀新年　2027</p>
  <p class="fv__sub">新春福袋</p>
- <h1 class="fv__ttl" style="font-size:50px">MOGU 福袋<small>MOGU ハッピーバッグ 2027</small></h1>
- <div class="fv__arch fv__arch--contain"><img src="images/m-fv.jpg" alt="MOGU 福袋のセット内容"><span class="fv__seal">数量<br>限定</span></div>
+ <h1 class="fv__ttl" style="font-size:52px">MOGU 福袋</h1>
+ <div class="fv2__hero fv2__hero--m"><img src="images/hero_mogu.png" alt="MOGU 福袋に入るクッションなど5点"><span class="fv__gs">迎<br>春</span><span class="fv__seal">数量<br>限定</span></div>
+ <div class="fv2__sets fv2__sets--one">{fv2_set(S)}</div>
+ <p class="fv2__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート</p>
+</section>
+<section class="blk maku ichi fv" id="price">{cloud("deco deco--cl l")}{cloud("deco deco--cl r")}
  <p class="ribbon"><b>5</b>点まとめて届く福袋</p>
  <p class="fv__lead">クッションなど、日常で使える<br><b>MOGUのアイテム</b>が入っています</p>
- <div class="plate plate--one"><p class="plate__cnt"><b>5</b>点セット</p><p class="plate__tot">中身の通常価格の合計 <s>11,330円</s></p><p class="plate__pr"><b>5,500</b><span>円（税込）</span></p><span class="plate__off"><b>51</b>%OFF</span></div>
+ <div class="plate plate--one"><p class="plate__cnt"><b>5</b>点セット</p><p class="plate__tot"><small>中身の通常価格の合計</small><s>11,330円</s><span>相当が</span></p><i class="dn"></i><p class="plate__pr"><b>5,500</b><span>円（税込）</span></p><span class="plate__off"><b>51</b>%OFF</span></div>
  {fdate()}<p class="fv__start">2027年 販売スタート</p>
- {CHIPS}
+ {CHIPS}{sei()}
 </section>
 '''
     h += set_head(S, None, 'ホールピロー／スクエアクッション<br>ヒートネックピロー／ボルスタークッション<br>MOGUスタンド', I)

@@ -256,3 +256,112 @@ img { display: block; max-width: 100%; }
 .pack img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #fff; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--kin); }
 .cg, [class*="__cnt"] b, [class*="__pr"] b, [class*="__price"] b, .fdate b, .maru, .card__no b, .card__yen b, .items__sum b, .fcmp .cnt, .eq__tot s, .eq__off b, .fan__tot s, .plate__tot s, .plate__off b, .fan__off b, .ribbon b, .tier__items .yen b, .tier__items .no { font-variant-numeric: lining-nums; }
 .fv .deco--cl { top: 62px; width: 66px; }
+
+/* ===== 12/9 明るい赤・金／価格を大きく／お正月の飾り ===== */
+:root {
+  --aka: #E01F28; --aka-d: #C4141D; --aka-dd: #9A0C14;
+  --kin: #EDC66A; --kin-l: #FFEDB5; --kin-d: #B3862C;
+  --gg: linear-gradient(180deg, #FFFCE6 0%, #FFE597 34%, #F2C052 58%, #FFEAA3 80%, #E9B24A 100%);
+  --gh: linear-gradient(90deg, #E9B852 0%, #FFF2BE 25%, #F5CB62 50%, #FFF4C6 75%, #E9B852 100%);
+}
+.maku { background:
+    radial-gradient(ellipse 85% 40% at 50% 16%, rgba(255,200,160,.45), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(150,0,10,.12) 0 5px, rgba(255,255,255,.08) 13px, rgba(150,0,10,.12) 26px),
+    linear-gradient(180deg, #EC2C35 0%, #DE1F29 60%, #D41A23 100%); }
+.ichi::before, .ichi::after { background: repeating-conic-gradient(#F5D27C 0 25%, #C8141E 0 50%) 0 0 / 12px 12px; }
+.fv__ttl, .maku .fh__ttl, .seth__cnt { filter: drop-shadow(0 2px 0 rgba(140,0,10,.55)); }
+.fv__arch { box-shadow: 0 6px 14px rgba(140,0,10,.3); }
+.chips li { background: rgba(160,0,10,.25); }
+/* 価格の箱：生成り＋金の二重枠、赤い大きな価格 */
+.plate { margin: 24px 4px 0; padding: 16px 10px 16px; color: var(--sumi); background: #FFFCF2; border: 0;
+  box-shadow: 0 0 0 3px var(--kin), 0 0 0 5px #fff, 0 0 0 7px var(--kin), 0 8px 16px rgba(140,0,10,.25); }
+.plate::before { display: none; }
+.plate__cols > div + div { border-left: 1px solid #EBD3A2; }
+.plate__lab { background: var(--aka); color: #fff; padding: 1px 14px; }
+.plate__cnt { color: var(--aka-d); } .plate__cnt b { color: var(--aka); }
+.plate__tot { margin-top: 4px; font-size: 13px; font-weight: 800; color: var(--sumi); line-height: 1.25; }
+.plate__tot small { display: block; font-size: 10.5px; font-weight: 700; color: var(--hai); }
+.plate__tot s { font-size: 25px; text-decoration-color: var(--aka); text-decoration-thickness: 2px; }
+.plate__tot span { margin-left: 1px; }
+.dn { display: block; width: 0; height: 0; margin: 3px auto 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 11px solid var(--aka); }
+.plate__pr b { font-size: 56px; background: none; color: var(--aka); letter-spacing: -.01em; }
+.plate__pr span { color: var(--aka); font-size: 17px; }
+.plate__off { background: var(--aka); color: #fff; }
+.plate--one .plate__tot { font-size: 15px; }
+.plate--one .plate__tot small { font-size: 12px; }
+.plate--one .plate__tot s { font-size: 32px; }
+.plate--one .plate__pr b { font-size: 84px; }
+/* 扇 */
+.fan { aspect-ratio: 360 / 300; }
+.fan__in { top: 7%; }
+.fan .maru { width: 46px; height: 46px; font-size: 34px; }
+.fan__tot { margin-top: 6px; font-size: 14px; font-weight: 800; color: var(--sumi); line-height: 1.2; }
+.fan__tot small { display: block; font-size: 11px; color: var(--hai); }
+.fan__tot s { font-size: 26px; }
+.fan .dn { margin-top: 2px; }
+.fan__pr b { font-size: 76px; }
+.fan__pr span { font-size: 22px; }
+.fan__pr small { margin-top: 0; }
+/* ステージ下の価格 */
+.podium__top { background: linear-gradient(180deg, #FF6A6F, #E52A33); }
+.podium__front { background: linear-gradient(180deg, #CC1820, #A80F17); border-top-color: #FFE08A; }
+.eq .plate { padding: 18px 12px 20px; }
+.eq__tot { color: var(--sumi); font-size: 16px; font-weight: 800; line-height: 1.25; }
+.eq__tot small { display: block; font-size: 12px; color: var(--hai); }
+.eq__tot s { font-size: 36px; color: var(--sumi); text-decoration-color: var(--aka); }
+.eq__dn { border-top-color: var(--aka); border-left-width: 15px; border-right-width: 15px; border-top-width: 15px; }
+.eq__off { background: var(--aka); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--kin); width: 80px; height: 80px; }
+.eq__price b { font-size: 86px; background: none; color: var(--aka); letter-spacing: -.01em; }
+.eq__price span { color: var(--aka); font-size: 24px; }
+.eq__price small { color: var(--hai); }
+.eq__pr { gap: 10px; }
+/* お正月の飾り */
+.sei { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 80px; z-index: 0; }
+.maku > .sei { position: absolute; z-index: 0; }
+.hinode { top: 46px; left: 50%; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,236,170,.55) 0%, rgba(255,214,120,.28) 45%, rgba(255,214,120,0) 70%);
+  box-shadow: inset 0 0 0 1px rgba(255,230,160,.35); }
+.fv__gs { position: absolute; left: -14px; top: 18px; z-index: 2; width: 66px; height: 66px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--gg); color: var(--aka-d);
+  box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(120,0,8,.3);
+  font-family: "Hiragino Mincho ProN", serif; font-weight: 800; font-size: 19px; line-height: 1.05; }
+.eda { position: absolute; left: -26px; bottom: -22px; width: 150px; z-index: 2; }
+.mt { position: absolute; right: -18px; bottom: -14px; width: 112px; z-index: 2; }
+
+/* ===== FV：縦長2:3＋切り抜き商品ドーン ===== */
+.fv2 { min-height: 562px; padding: 24px 0 20px; text-align: center; }
+.fv2 .fv__ttl { font-size: 60px; }
+.fv2__hero { position: relative; z-index: 2; margin: 2px 0 0; }
+.fv2__hero img { width: 100%; filter: drop-shadow(0 10px 14px rgba(120,0,8,.35)); }
+.fv2__hero--m { margin-top: 10px; }
+.fv2__hero .fv__seal { right: 14px; top: -6px; }
+.fv2__hero .fv__gs { left: 14px; top: -6px; }
+.fv2__sets { position: relative; z-index: 3; display: flex; justify-content: center; gap: 10px; margin: -22px 18px 0; }
+.fs { flex: 1; max-width: 168px; padding: 8px 6px 8px; background: var(--gg); border-radius: 6px; color: var(--aka-d);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--kin), 0 8px 14px rgba(120,0,8,.35); }
+.fv2__sets--one .fs { max-width: 260px; }
+.fs__lab { display: inline-block; padding: 0 12px; background: var(--aka); color: #fff; font-size: 13px; font-weight: 800; border-radius: 2px; }
+.fs__cnt { font-size: 16px; font-weight: 900; line-height: 1.1; margin-top: 2px; }
+.fs__cnt b { font-family: "Cg", serif; font-size: 34px; vertical-align: -3px; font-variant-numeric: lining-nums; }
+.fs__pr { line-height: 1; margin-top: -2px; color: var(--aka); }
+.fs__pr b { font-family: "Cg", serif; font-size: 46px; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+.fv2__sets--one .fs__pr b { font-size: 60px; }
+.fs__pr span { font-size: 17px; font-weight: 900; }
+.fv2__date { margin-top: 14px; font-size: 16px; font-weight: 800; letter-spacing: .06em; color: #FFF6E6; }
+.fv2__date b { font-family: "Cg", serif; font-size: 30px; color: var(--kin-l); font-variant-numeric: lining-nums; vertical-align: -2px; }
+#price { padding-top: 34px; }
+#price .ribbon { margin-top: 0; }
+.fv2 { height: 562px; min-height: 0; padding-top: 20px; }
+.fv2 .fv__sub { margin-top: 6px; }
+.fv2__hero { margin-top: -4px; }
+.fv2__sets { margin-top: -26px; }
+.fv2__date { margin-top: 10px; }
+.fv2 .fv__ttl { font-size: 56px; }
+.fv2__hero img { width: 94%; margin: 0 auto; }
+.fs { padding: 5px 6px 6px; }
+.fs__cnt b { font-size: 30px; }
+.fs__pr b { font-size: 44px; }
+.fv2__hero--m + .fv2__sets { margin-top: -6px; }
+.fv2__hero--m img { width: 100%; }
+.fv2 { padding-top: 14px; }
+.fv2__hero:not(.fv2__hero--m) + .fv2__sets { margin-top: -38px; }
