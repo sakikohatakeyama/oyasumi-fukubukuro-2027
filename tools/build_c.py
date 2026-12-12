@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import *
-from _bag import bag, bag_price
+from _bag import bag_price
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # キャッチ（効果・No.1表現なし）と「お楽しみ」吹き出し
@@ -91,16 +91,18 @@ def link():
             '<span class="lk__t">新春福袋2027 全7種</span><span class="lk__s">王様の福袋・MOGU 福袋・今治タオルの福袋（A・C・D）・THE PILLOW 福袋</span>'
             f'<span class="lk__go">ラインナップを見る ›</span></a><p class="foot">{OFF_NOTE}</p></section>\n')
 
-def fv(theme, ttl, burst, alt, prices):
+def fv(theme, ttl, img, alt, prices, cap=''):
+    cap = f'<p class="fv__cap">{cap}</p>' if cap else ''
     return (f'<section class="fv" id="fv"><p class="fv__en">HAPPY NEW YEAR 2027</p>'
-            f'<h1 class="fv__ttl"><small>新春福袋</small><br>{ttl}</h1>{bag(theme, burst, alt, prices)}'
+            f'<h1 class="fv__ttl"><small>新春福袋</small><br>{ttl}</h1><img class="fv__line" src="images/{img}" alt="{alt}">'
+            f'{cap}<div class="fv__pr">{prices}</div>'
             f'<p class="fv__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート<span>数量限定</span></p></section>\n')
 
 def build_osama():
     A, B = KING_SETS; I = KING_ITEMS
     photos = {}
     h = head('王様の福袋 2027｜商品ページ', '')
-    h += fv('king', '王様の福袋', 'burst_osama.png', '福袋から飛び出す王様の抱き枕・骨盤クッション・アイピロー・ネックピロー', bag_price(A) + bag_price(B))
+    h += fv('king', '王様の福袋', 'line_osama.png', '王様の福袋に入る抱き枕・骨盤クッション・マルチ枕・アイピロー・ネックピロー', bag_price(A) + bag_price(B), '※写真は中身の一部です（夢枕は福袋Bに入ります）')
     h += f'<section class="blk blk--bg2" id="price">{h2("2 TYPES","3点と5点、<br><em>2つの福袋</em>から選べる")}{pc(A, I)}{pc(B, I)}<p class="cap">お買い物かごの「福袋の種類」でAかBをお選びください。</p></section>\n'
     h += set_sec(A, I, '抱き枕・骨盤クッション<br>アイピロー') + items_sec(A, I, photos)
     h += set_sec(B, I, '夢枕・抱き枕・マルチ枕<br>ネックピロー・アイピロー') + items_sec(B, I, photos)
@@ -122,7 +124,7 @@ def build_osama():
 def build_mogu():
     S, I = MOGU_SET, MOGU_ITEMS
     h = head('MOGU 福袋 2027｜商品ページ', 't-mogu')
-    h += fv('mogu', '<span class="m1">MOGU</span> 福袋', 'burst_mogu.png', '福袋から飛び出すMOGUのクッションなど5点', bag_price(S, False))
+    h += fv('mogu', '<span class="m1">MOGU</span> 福袋', 'line_mogu.png', 'MOGU 福袋に入るクッションなど5点', bag_price(S, False))
     h += f'<section class="blk blk--bg2" id="price">{h2("HAPPY BAG","MOGUの<em>5点</em>が<br>まとめて届きます")}{pc(S, I, hd="MOGU 福袋　<b>5</b>点セット")}</section>\n'
     h += set_sec(S, I, 'ホールピロー・スクエアクッション<br>ネックピロー・ボルスター<br>MOGUスタンド')
     h += items_sec(S, I, {}, swatch_key='hole')

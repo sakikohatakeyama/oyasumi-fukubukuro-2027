@@ -194,3 +194,12 @@ img { display: block; max-width: 100%; }
 .bag__txt { top: 69%; }
 .t-mogu .bag__txt { left: 9%; right: 22%; }
 .fv::before { width: 360px; height: 360px; margin-left: -180px; }
+/* 12/12 福袋イラストをやめ、商品を並べる */
+.fv::before { display: none; }
+.fv__line { width: calc(100% - 24px); margin: 16px auto 0; }
+.fv__pr { display: flex; margin: 16px 16px 0; padding: 14px 6px 16px; background: var(--main); color: #fff; border-radius: 12px; }
+.fv__pr .bp__pr b { font-size: 48px; }
+.fv__pr .bp:only-child .bp__pr b { font-size: 68px; }
+.fv__pr .bp:only-child .bp__cnt { font-size: 19px; } .fv__pr .bp:only-child .bp__cnt b { font-size: 32px; }
+.fv__date { margin-top: 14px; }
+.fv__cap { margin-top: 6px; font-size: 12px; color: var(--sub); }
