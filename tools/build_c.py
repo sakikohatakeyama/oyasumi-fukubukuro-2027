@@ -124,11 +124,25 @@ def build_osama():
 def build_mogu():
     S, I = MOGU_SET, MOGU_ITEMS
     h = head('MOGU 福袋 2027｜商品ページ', 't-mogu')
-    h += fv('mogu', '<span class="m1">MOGU</span> 福袋', 'line_mogu.png', 'MOGU 福袋に入るクッションなど5点', bag_price(S, False))
-    h += f'<section class="blk blk--bg2" id="price">{h2("HAPPY BAG","MOGUの<em>5点</em>が<br>まとめて届きます")}{pc(S, I, hd="MOGU 福袋　<b>5</b>点セット")}</section>\n'
-    h += set_sec(S, I, 'ホールピロー・スクエアクッション<br>ネックピロー・ボルスター<br>MOGUスタンド')
+    lst = ''.join(f'<li>{I[k]["name"]}</li>' for k in S['items'])
+    h += f'''<section class="mfv" id="fv">
+<p class="mfv__date"><b>1.1</b>（金）<b>0:00</b> 販売スタート</p>
+<h1 class="mfv__ttl"><span class="en">MOGU</span><span class="jp">福袋</span></h1>
+<img class="mfv__pile" src="images/pile_mogu.png" alt="MOGU 福袋に入るホールピロー・スクエアクッション・ネックピロー・ボルスタークッション・スタンド">
+<div class="mbox">
+ <p class="mbox__catch"><small>MOGU人気アイテム</small>これ全部届く！</p>
+ <img class="mbox__pack" src="images/c-pack.png" alt="MOGU 福袋の袋">
+ <div class="mbox__card">
+  <ul class="mbox__list">{lst}</ul>
+  <p class="mbox__tot">中身の通常価格の合計 <b>{S["total"]}</b>円相当が</p>
+  <span class="mbox__off"><b>{S["off"]}<small>%</small></b>OFF</span>
+  <p class="mbox__pr"><b>{S["price"]}</b><span class="u"><i>送料無料</i>円<small>税込</small></span></p>
+ </div>
+</div>
+</section>
+<section class="mph" id="photo"><img src="images/m-hole.jpg" alt=""><img src="images/m-square.jpg" alt=""><img src="images/m-neck.jpg" alt=""><img src="images/m-stand.jpg" alt=""><img src="images/m-bolster.jpg" alt=""></section>
+'''
     h += items_sec(S, I, {}, swatch_key='hole')
-    h += f'<section class="blk blk--bg2" id="pack">{h2("PACKAGE","この袋に入って<br>届きます")}<div class="pack"><img src="images/m-pack.jpg" alt="MOGU ハッピーバッグの袋"><img src="images/m-fv.jpg" alt="5点のセット内容"></div><p class="cap">※写真はイメージです。カラーは当店おまかせです。</p></section>\n'
     h += info() + caution(MOGU_CAUTION) + link() + FOOT
     open(os.path.join(ROOT, 'mogu.html'), 'w').write(h)
 

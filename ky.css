@@ -203,3 +203,39 @@ img { display: block; max-width: 100%; }
 .fv__pr .bp:only-child .bp__cnt { font-size: 19px; } .fv__pr .bp:only-child .bp__cnt b { font-size: 32px; }
 .fv__date { margin-top: 14px; }
 .fv__cap { margin-top: 6px; font-size: 12px; color: var(--sub); }
+/* 12/12 MOGU：参考画像（赤オレンジの和柄市松×黄色の丸文字）に合わせる */
+.t-mogu { --main: #E8380D; --main-d: #C42A06; --acc: #FFDD00; --acc-l: #FFF0A0; --bg2: #FFF3EA; --ink: #222; --sub: #6a5d55; --line: #F2D9C8; --mint: #C42A06; }
+.mfv { position: relative; padding: 0 0 34px; background: #E8380D url(images/wagara.svg) 0 0 / 160px 160px; text-align: center; overflow: hidden; }
+.mfv__date { padding: 12px 0 10px; background: var(--acc); color: #222; font-family: "Hiragino Sans", sans-serif; font-weight: 900; font-size: 25px; line-height: 1.2; letter-spacing: .02em; }
+.mfv__date b { font-family: "Num", sans-serif; font-weight: 600; font-size: 38px; }
+.mfv__ttl { margin-top: 22px; color: var(--acc); font-family: "Hiragino Maru Gothic ProN", sans-serif; font-weight: 400; line-height: .95;
+  -webkit-text-stroke: 9px var(--acc); paint-order: stroke fill; text-shadow: 0 6px 0 rgba(130,20,0,.35); }
+.mfv__ttl .en { display: block; font-size: 104px; letter-spacing: .02em; }
+.mfv__ttl .jp { display: block; margin-top: 8px; font-size: 150px; letter-spacing: .02em; }
+.mfv__pile { width: 100%; margin-top: 4px; }
+.mbox { position: relative; margin: 6px 14px 0; text-align: left; }
+.mbox__catch { position: relative; z-index: 1; padding-left: 6px; color: #fff; font-family: "Hiragino Sans", sans-serif; font-weight: 900; font-size: 33px; line-height: 1.25; text-shadow: 0 2px 0 rgba(120,20,0,.35); }
+.mbox__catch small { display: block; font-size: 20px; }
+.mbox__pack { position: absolute; right: -8px; top: -30px; width: 172px; z-index: 2; filter: drop-shadow(0 8px 10px rgba(90,10,0,.3)); }
+.mbox__card { position: relative; margin-top: 16px; padding: 22px 18px 22px; background: #FFE9E2; border-radius: 18px; color: #222; }
+.mbox__list li { font-family: "Hiragino Sans", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.75; }
+.mbox__list li::before { content: "◆"; margin-right: 2px; }
+.mbox__tot { margin-top: 14px; font-family: "Hiragino Sans", sans-serif; font-weight: 800; font-size: 15px; }
+.mbox__tot b { font-family: "Num", sans-serif; font-size: 24px; }
+.mbox__off { position: absolute; right: 12px; top: 150px; width: 84px; height: 84px; border-radius: 50%; background: #E60012; color: #fff; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: "Hiragino Sans", sans-serif; font-weight: 900; font-size: 15px; line-height: 1; }
+.mbox__off b { font-family: "Num", sans-serif; font-size: 36px; } .mbox__off b small { font-size: 18px; }
+.mbox__pr { display: flex; align-items: flex-end; margin-top: 4px; color: #E60012; line-height: .9; white-space: nowrap; }
+.mbox__pr > b { font-family: "Num", sans-serif; font-weight: 600; font-size: 104px; letter-spacing: -.03em; }
+.mbox__pr .u { display: flex; flex-direction: column; align-items: flex-start; margin: 0 0 6px 6px; font-family: "Hiragino Sans", sans-serif; font-weight: 900; font-size: 36px; }
+.mbox__pr .u i { font-style: normal; font-size: 13px; padding: 2px 6px; border: 2px solid #E60012; border-radius: 4px; background: #fff; margin-bottom: 6px; line-height: 1.2; }
+.mbox__pr .u small { font-size: 15px; color: #222; margin-top: -2px; }
+.mph { display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #fff; }
+.mph img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.mph img:first-child { grid-column: 1 / 3; aspect-ratio: 4 / 3; }
+.mfv__date { font-size: 21px; } .mfv__date b { font-size: 34px; }
+.mbox__catch { font-size: 30px; } .mbox__catch small { font-size: 19px; }
+.mbox__pack { width: 150px; top: -46px; right: -6px; }
+.mbox__off { top: 96px; right: 16px; }
+.mbox__tot { font-size: 14px; } .mbox__tot b { font-size: 22px; }
+.mbox__pr > b { font-size: 92px; }
