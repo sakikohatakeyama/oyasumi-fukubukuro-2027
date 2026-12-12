@@ -91,9 +91,9 @@ def recap(img, cards, cap=''):
     return (f'<section class="blk" id="recap">{h2("HAPPY BAG 2027","<em>1月1日（金）0:00</em><br>販売スタート")}'
             f'<p class="rc__lim">数量限定・なくなり次第終了</p><img class="rc__img" src="images/{img}" alt="">{capx}{cards}</section>\n')
 
-def bye():
+def bye(ttl='2027年も、<br>ぐっすり眠れる<br>一年を。'):
     return ('<section class="bye" id="greeting"><p class="bye__en">HAPPY NEW YEAR 2027</p>'
-            '<p class="bye__ttl">2027年も、<br>ぐっすり眠れる<br>一年を。</p>'
+            f'<p class="bye__ttl">{ttl}</p>'
             '<p class="bye__txt">本年も「枕と眠りのおやすみショップ！」を<br>どうぞよろしくお願いいたします。</p>'
             '<img class="bye__logo" src="images/logo.png" alt="枕と眠りのおやすみショップ！"></section>\n')
 
@@ -154,7 +154,7 @@ def build_mogu():
 <section class="mph" id="photo"><img src="images/m-hole.jpg" alt=""><img src="images/m-square.jpg" alt=""><img src="images/m-neck.jpg" alt=""><img src="images/m-stand.jpg" alt=""><img src="images/m-bolster.jpg" alt=""></section>
 '''
     h += items_sec(S, I, {}, swatch_key='hole')
-    h += info() + caution(MOGU_CAUTION) + recap('pile_mogu.png', pc(S, I, hd='MOGU 福袋　<b>5</b>点セット')) + bye() + link() + FOOT
+    h += info() + caution(MOGU_CAUTION) + recap('pile_mogu.png', pc(S, I, hd='MOGU 福袋　<b>5</b>点セット')) + bye('2027年も、<br>むにゅっと<br>ごきげんな一年を。') + link() + FOOT
     open(os.path.join(ROOT, 'mogu.html'), 'w').write(h)
 
 build_osama(); build_mogu()
