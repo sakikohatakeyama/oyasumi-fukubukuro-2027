@@ -86,8 +86,19 @@ def info():
 def caution(lst):
     return f'<section class="blk blk--bg2" id="notice">{h2("NOTICE","ご購入前に<br>ご確認ください")}<ul class="cau">{"".join(f"<li>{x}</li>" for x in lst)}</ul></section>\n'
 
+def recap(img, cards, cap=''):
+    capx = f'<p class="fv__cap rc__cap">{cap}</p>' if cap else ''
+    return (f'<section class="blk" id="recap">{h2("HAPPY BAG 2027","<em>1月1日（金）0:00</em><br>販売スタート")}'
+            f'<p class="rc__lim">数量限定・なくなり次第終了</p><img class="rc__img" src="images/{img}" alt="">{capx}{cards}</section>\n')
+
+def bye():
+    return ('<section class="bye" id="greeting"><p class="bye__en">HAPPY NEW YEAR 2027</p>'
+            '<p class="bye__ttl">2027年も、<br>ぐっすり眠れる<br>一年を。</p>'
+            '<p class="bye__txt">本年も「枕と眠りのおやすみショップ！」を<br>どうぞよろしくお願いいたします。</p>'
+            '<img class="bye__logo" src="images/logo.png" alt="枕と眠りのおやすみショップ！"></section>\n')
+
 def link():
-    return (f'<section class="blk blk--main" id="link"><a class="lk" href="{TOKUSHU}"><span class="lk__en">HAPPY BAG 2027</span>'
+    return (f'<section class="blk blk--bg2" id="link"><a class="lk" href="{TOKUSHU}"><span class="lk__en">HAPPY BAG 2027</span>'
             '<span class="lk__t">新春福袋2027 全7種</span><span class="lk__s">王様の福袋・MOGU 福袋・今治タオルの福袋（A・C・D）・THE PILLOW 福袋</span>'
             f'<span class="lk__go">ラインナップを見る ›</span></a><p class="foot">{OFF_NOTE}</p></section>\n')
 
@@ -118,7 +129,7 @@ def build_osama():
 <li><span class="n">2</span><div><b>注意事項を確認する</b><p>「返品・交換・キャンセル不可」「カラー指定不可（当店おまかせ）」で「了承しました」をお選びください。</p></div></li>
 <li><span class="n">3</span><div><b>かごに追加して購入</b><p>1月4日（月）以降、順次発送します。</p></div></li></ol></section>
 '''
-    h += info() + caution(KING_CAUTION) + link() + FOOT
+    h += info() + caution(KING_CAUTION) + recap('line_osama.png', pc(A, I) + pc(B, I), '※写真は中身の一部です（夢枕は福袋Bに入ります）') + bye() + link() + FOOT
     open(os.path.join(ROOT, 'osama.html'), 'w').write(h)
 
 def build_mogu():
@@ -143,7 +154,7 @@ def build_mogu():
 <section class="mph" id="photo"><img src="images/m-hole.jpg" alt=""><img src="images/m-square.jpg" alt=""><img src="images/m-neck.jpg" alt=""><img src="images/m-stand.jpg" alt=""><img src="images/m-bolster.jpg" alt=""></section>
 '''
     h += items_sec(S, I, {}, swatch_key='hole')
-    h += info() + caution(MOGU_CAUTION) + link() + FOOT
+    h += info() + caution(MOGU_CAUTION) + recap('pile_mogu.png', pc(S, I, hd='MOGU 福袋　<b>5</b>点セット')) + bye() + link() + FOOT
     open(os.path.join(ROOT, 'mogu.html'), 'w').write(h)
 
 build_osama(); build_mogu()

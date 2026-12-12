@@ -239,3 +239,16 @@ img { display: block; max-width: 100%; }
 .mbox__off { top: 96px; right: 16px; }
 .mbox__tot { font-size: 14px; } .mbox__tot b { font-size: 22px; }
 .mbox__pr > b { font-size: 92px; }
+/* 12/12 締めのあいさつ */
+.bye { padding: 60px 20px 56px; text-align: center; background: var(--main); color: #fff; }
+.t-mogu .bye { background: #E8380D url(images/wagara.svg) 0 0 / 160px 160px; }
+.bye__en { font-family: "Num", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .3em; color: var(--acc-l); }
+.bye__ttl { margin-top: 14px; font-family: var(--h); font-weight: 900; font-size: 36px; line-height: 1.45; letter-spacing: .04em; }
+.t-mogu .bye__ttl { color: var(--acc); -webkit-text-stroke: 3px var(--acc); paint-order: stroke fill; }
+.bye__txt { margin-top: 20px; font-size: 15px; line-height: 1.9; font-weight: 700; }
+.bye__logo { width: 260px; margin: 26px auto 0; }
+#link .foot { color: var(--sub); }
+.rc__lim { margin: -12px auto 0; width: fit-content; padding: 4px 16px; border: 2px solid var(--main); border-radius: 4px; color: var(--main); font-family: var(--h); font-weight: 800; font-size: 16px; }
+.rc__img { width: 100%; margin: 18px 0 22px; }
+#recap .pc { border: 2px solid var(--line); box-shadow: none; }
+.rc__cap { margin: -14px 0 18px; text-align: center; }
