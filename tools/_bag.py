@@ -1,27 +1,33 @@
 import math
 def bag(theme, burst, alt, txt):
+    # フラットな巾着型（陰影・リボン・水玉なし）。王様＝赤に同色の青海波、MOGU＝コーラルに同色の小さなドット＋タグ
     if theme == 'king':
-        body, body_d, rim, inner, cord, cord_d, dots = '#E60012', '#B8000E', '#FF5A64', '#8A000C', '#E8BE55', '#A9822F', ''
+        body, tone, lip, inner, cord = '#E60012', '#C8000F', '#F21D2C', '#7E000B', '#D9AE52'
+        pat = ('<pattern id="pk" width="36" height="18" patternUnits="userSpaceOnUse">'
+               + ''.join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{tone}" stroke-width="1.6"/>'
+                         for cx, cy in [(0,18),(36,18),(18,9)] for r in (16,11,6)) + '</pattern>')
+        tag = ''
     else:
-        body, body_d, rim, inner, cord, cord_d = '#FF6B5B', '#E2503F', '#FFA99D', '#C2463A', '#FFC23C', '#E0A410'
-        dots = ''.join(f'<circle cx="{x}" cy="{y}" r="7" fill="#fff" opacity=".9"/>' for x, y in
-                       [(64,300),(312,300),(44,352),(332,352),(70,404),(306,404),(110,272),(266,272)])
+        body, tone, lip, inner, cord = '#FF6B5B', '#F25A4A', '#FF8577', '#C2463A', '#3FBFAE'
+        pat = ('<pattern id="pk" width="26" height="26" patternUnits="userSpaceOnUse">'
+               '<circle cx="6" cy="6" r="3.2" fill="#FFF3E8" opacity=".55"/><circle cx="19" cy="19" r="3.2" fill="#FFF3E8" opacity=".55"/></pattern>')
+        tag = ('<path d="M226 258 L262 300" stroke="#3FBFAE" stroke-width="2.5"/>'
+               '<g transform="rotate(-12 282 318)"><rect x="248" y="296" width="70" height="40" rx="9" fill="#FFF6EA"/>'
+               '<circle cx="258" cy="316" r="4" fill="#FF6B5B"/>'
+               '<text x="290" y="322" text-anchor="middle" font-family="Jost, Num, sans-serif" font-weight="600" font-size="17" fill="#2E3550" letter-spacing="1">MOGU</text></g>')
+    shape = 'M150 254 C78 266 38 318 36 376 C34 418 58 436 112 437 L264 437 C318 436 342 418 340 376 C338 318 298 266 226 254 Z'
     back = (f'<svg class="bag__back" viewBox="0 0 375 440" aria-hidden="true">'
-            f'<path d="M78 214 C120 176 256 176 298 214 C256 200 120 200 78 214Z" fill="{rim}"/>'
-            f'<ellipse cx="188" cy="214" rx="104" ry="17" fill="{inner}"/></svg>')
-    folds = ''.join(f'<path d="M{x1} {y1} Q{(x1+x2)/2+4} {(y1+250)/2} {x2} 250" stroke="{body_d}" stroke-width="2" fill="none" opacity=".55"/>'
-                    for x1, y1, x2 in [(112,226,156),(140,236,166),(188,242,188),(236,236,210),(264,226,220)])
-    front = (f'<svg class="bag__front" viewBox="0 0 375 440" aria-hidden="true">'
-             f'<path d="M150 250 C40 262 14 340 30 392 C44 428 110 438 188 438 C266 438 332 428 346 392 C362 340 336 262 226 250Z" fill="{body}"/>'
-             f'<path d="M226 250 C336 262 362 340 346 392 C332 428 266 438 220 438 C290 420 318 380 312 330 C306 288 270 262 226 250Z" fill="{body_d}" opacity=".7"/>'
-             f'<path d="M150 250 C86 258 52 300 46 344 C70 300 108 272 160 262Z" fill="#fff" opacity=".16"/>'
-             f'{dots}'
-             f'<path d="M78 214 C114 238 156 244 188 244 C220 244 262 238 298 214 L276 234 C254 246 238 250 228 254 L148 254 C138 250 122 246 100 234Z" fill="{rim}"/>{folds}'
-             f'<rect x="140" y="246" width="96" height="13" rx="6.5" fill="{cord}"/>'
-             f'<path d="M188 252 C160 226 138 236 146 252 C150 264 172 262 188 252Z M188 252 C216 226 238 236 230 252 C226 264 204 262 188 252Z" fill="{cord}" stroke="{cord_d}" stroke-width="1.5"/>'
-             f'<path d="M184 256 C178 276 170 290 162 300 M192 256 C198 276 206 290 214 300" stroke="{cord}" stroke-width="5" stroke-linecap="round" fill="none"/>'
-             f'<circle cx="162" cy="302" r="6" fill="{cord}"/><circle cx="214" cy="302" r="6" fill="{cord}"/>'
-             f'<circle cx="188" cy="253" r="8" fill="{cord}" stroke="{cord_d}" stroke-width="1.5"/></svg>')
+            f'<path d="M82 210 C130 186 246 186 294 210 Z" fill="{lip}"/>'
+            f'<ellipse cx="188" cy="211" rx="106" ry="15" fill="{inner}"/></svg>')
+    pleats = ''.join(f'<path d="M{x} 222 L{188+(x-188)*.42:.0f} 250" stroke="{tone}" stroke-width="1.6"/>' for x in (112,138,163,213,238,264))
+    front = (f'<svg class="bag__front" viewBox="0 0 375 440" aria-hidden="true"><defs>{pat}'
+             f'<clipPath id="bc"><path d="{shape}"/></clipPath></defs>'
+             f'<ellipse cx="188" cy="438" rx="150" ry="6" fill="#000" opacity=".08"/>'
+             f'<path d="{shape}" fill="{body}"/><rect width="375" height="440" fill="url(#pk)" clip-path="url(#bc)" opacity=".9"/>'
+             f'<path d="M82 210 C120 228 158 232 188 232 C218 232 256 228 294 210 L234 254 L142 254 Z" fill="{lip}"/>{pleats}'
+             f'<rect x="138" y="244" width="100" height="14" rx="3" fill="{cord}"/>'
+             f'<path d="M188 251 C170 232 150 238 160 251 C166 258 178 256 188 251 C198 256 210 258 216 251 C226 238 206 232 188 251Z" fill="none" stroke="{cord}" stroke-width="4" stroke-linejoin="round"/>'
+             f'{tag}</svg>')
     return (f'<div class="bag bag--{theme}">{back}<img class="bag__burst" src="images/{burst}" alt="{alt}">{front}'
             f'<div class="bag__txt">{txt}</div></div>')
 

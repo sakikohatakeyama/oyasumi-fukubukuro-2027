@@ -190,3 +190,7 @@ img { display: block; max-width: 100%; }
 .pc__items { padding: 0 64px; }
 .t-mogu .bag { margin-top: -18px; }
 .t-mogu .bag { margin-top: 0; }
+/* 12/12 福袋イラストをフラットな巾着に */
+.bag__txt { top: 69%; }
+.t-mogu .bag__txt { left: 9%; right: 22%; }
+.fv::before { width: 360px; height: 360px; margin-left: -180px; }
