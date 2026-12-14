@@ -131,3 +131,5 @@ h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; } img { 
 .it__nm h3 { font-size: 24px; letter-spacing: .02em; }
 .end__v { position: relative; z-index: 3; }
 .end__r > img { margin-left: 10px; }
+/* キャッチ2行（12/14） */
+.it__tag { padding: 5px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; text-align: center; }
