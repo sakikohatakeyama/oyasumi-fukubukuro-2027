@@ -10,7 +10,7 @@ EN = {'dakiS': 'BODY PILLOW SLIM', 'kotsuban': 'SEAT CUSHION', 'eye': 'EYE PILLO
 TAG = {'dakiS': 'ムニュムニュの<br>やわらか感触！', 'kotsuban': 'デスクワークや<br>車の運転のおともに！', 'eye': 'アイマスクと枕が<br>ひとつになった！',
        'yume': '王様シリーズの<br>定番まくら', 'dakiM': 'やさしい肌ざわりの<br>パイルカバー付き', 'multi': '福袋でしか<br>手に入らない非売品！',
        'neck': '移動中や<br>デスクでのひと休みに'}
-RANDOM = {'multi': 'どの色が届くかはお楽しみ！', 'neck': 'グレーかピンク、どちらかが届きます'}
+RANDOM = {'multi': 'どの色が届くかはお楽しみ！', 'neck': 'グレーかピンク、<br>どちらかが届きます'}
 SIZE = {k: dict(I[k]['spec']).get('サイズ', '') for k in I}
 
 UME = ('<svg viewBox="0 0 100 100" aria-hidden="true">' + ''.join(
