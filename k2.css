@@ -133,3 +133,21 @@ h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; } img { 
 .end__r > img { margin-left: 10px; }
 /* キャッチ2行（12/14） */
 .it__tag { padding: 5px 12px; border-radius: 12px; font-size: 13px; line-height: 1.4; text-align: center; }
+/* 王様シリーズとは？（12/14） */
+.ab { padding: 40px 14px 36px; text-align: center; color: #fff; }
+.ab__en { font-family: "Num", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .2em; color: #FFDD00; }
+.ab h2 { margin-top: 2px; font-weight: 900; font-size: 32px; line-height: 1.3; letter-spacing: .02em; }
+.ab__card { margin-top: 18px; background: #fff; border-radius: 16px; overflow: hidden; color: #222; text-align: left; }
+.ab__ph { position: relative; }
+.ab__main { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ab__bd { position: absolute; right: 10px; bottom: -58px; width: 132px; margin: 0; }
+.ab__bd img { width: 132px; height: 132px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.ab__bd figcaption { position: absolute; left: -54px; top: 8px; padding: 4px 9px; background: #FFDD00; color: #E60012; border-radius: 10px; font-weight: 900; font-size: 12px; line-height: 1.35; text-align: center; }
+.ab__pt { margin: 0; padding: 22px 18px 22px; list-style: none; }
+.ab__pt li { display: flex; gap: 12px; padding: 16px 0; border-top: 2px dotted #F3B9B2; }
+.ab__pt li:first-child { border-top: 0; padding-top: 6px; padding-right: 120px; }
+.ab__pt li > b { flex: 0 0 40px; height: 40px; border-radius: 50%; background: #E60012; color: #fff; font-family: "Num", sans-serif; font-weight: 600; font-size: 22px; line-height: 40px; text-align: center; }
+.ab__pt h3 { margin: 0; font-weight: 900; font-size: 19px; line-height: 1.4; color: #E60012; }
+.ab__pt p { margin-top: 4px; font-size: 15px; line-height: 1.75; }
+.ab__bd { bottom: 12px; right: 12px; }
+.ab__pt li:first-child { padding-right: 0; }

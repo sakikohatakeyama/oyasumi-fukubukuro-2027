@@ -54,7 +54,7 @@ def item(no, k, short=False):
     rnd = (f'<div class="rnd"><p class="rnd__t">{RANDOM[k]}</p><p class="rnd__s">※お色は選べません</p></div>') if k in RANDOM else ''
     sub = f'<p class="sub">{it["sub"]}</p>' if it['sub'] else ''
     sub = sub.replace('（カラーはおまかせ）', '<br>（カラーはおまかせ）')
-    sz = sz.replace('約 横29×縦29×厚み9cm（外周最大値）', '約 横29×縦29×厚み9cm<br>（外周最大値）').replace('サイズ：約 横29', 'サイズ：<br>約 横29')
+    sz = sz.replace('サイズ：約 幅27', 'サイズ：<br>約 幅27')
     return (f'<section class="it" id="{no}-{k}">{badge}<div class="it__hd"><div class="it__cw"><span class="it__tag">{TAG[k]}</span><img class="it__cut" src="images/c-{k}.png" alt="{it["name"]}"></div>'
             f'<div class="it__nm"><h3>{nm}</h3><p class="en">{EN[k]}</p>{sub}{sz}<p class="yen">{yen}</p></div></div>'
             f'<img class="it__ph" src="images/{it["img"]}.jpg" alt=""><p class="it__desc">{it["desc"]}</p>{rnd}</section>\n')
@@ -69,6 +69,13 @@ def build():
           '<p class="fv__cap">※写真は中身の一部です（夢枕は福袋Bに入ります）</p>'
           f'{price_box(A, "福袋A　王様シリーズ3点")}{price_box(B, "福袋B　王様シリーズ5点")}</section>\n')
     h += '<section class="ph" id="photo"><img src="images/o-b-yume.jpg" alt=""><img src="images/o-a-kotsuban.jpg" alt=""><img src="images/o-eye.jpg" alt=""><img src="images/o-b-neck.jpg" alt=""><img src="images/o-b-multi.jpg" alt=""></section>\n'
+    h += ('<section class="ab wg" id="about"><p class="ab__en">ABOUT OSAMA SERIES</p><h2>王様シリーズとは？</h2>'
+          '<div class="ab__card"><div class="ab__ph"><img class="ab__main" src="images/o-a-daki.jpg" alt=""><figure class="ab__bd"><img src="images/beads.png" alt="パウダー状の超極小ビーズとわた"><figcaption>超極小ビーズ<br>＋わた</figcaption></figure></div>'
+          '<ol class="ab__pt">'
+          '<li><b>1</b><div><h3>ほかにない、独特の感触</h3><p>流動性・柔軟性に優れたパウダー状の超極小ビーズと、わたをミックス。王様シリーズならではの感触です。</p></div></li>'
+          '<li><b>2</b><div><h3>お店でも人気</h3><p>ネット通販だけでなく、有名雑貨店や量販店でも人気のシリーズです。</p></div></li>'
+          '<li><b>3</b><div><h3>長く愛される日本製</h3><p>販売開始からずっと、何十年も愛されている日本製のブランドです。</p></div></li>'
+          '</ol></div></section>\n')
     h += '<section class="sh" id="set"><h2>セット内容はこちら</h2><span class="sh__v"></span></section>\n'
     h += '<section class="set" id="set-A"><p class="set__lab"><b>福袋A</b>3点セット　6,666円</p></section>\n'
     for n, k in enumerate(A['items'], 1): h += item(n, k)
