@@ -53,6 +53,8 @@ def item(no, k, short=False):
     yen = '福袋だけの非売品' if it['yen'] is None else f'定価 {it["yen"]}円（税込）'
     rnd = (f'<div class="rnd"><p class="rnd__t">{RANDOM[k]}</p><p class="rnd__s">※お色は選べません</p></div>') if k in RANDOM else ''
     sub = f'<p class="sub">{it["sub"]}</p>' if it['sub'] else ''
+    sub = sub.replace('（カラーはおまかせ）', '<br>（カラーはおまかせ）')
+    sz = sz.replace('約 横29×縦29×厚み9cm（外周最大値）', '約 横29×縦29×厚み9cm<br>（外周最大値）').replace('サイズ：約 横29', 'サイズ：<br>約 横29')
     return (f'<section class="it" id="{no}-{k}">{badge}<div class="it__hd"><div class="it__cw"><span class="it__tag">{TAG[k]}</span><img class="it__cut" src="images/c-{k}.png" alt="{it["name"]}"></div>'
             f'<div class="it__nm"><h3>{nm}</h3><p class="en">{EN[k]}</p>{sub}{sz}<p class="yen">{yen}</p></div></div>'
             f'<img class="it__ph" src="images/{it["img"]}.jpg" alt=""><p class="it__desc">{it["desc"]}</p>{rnd}</section>\n')
