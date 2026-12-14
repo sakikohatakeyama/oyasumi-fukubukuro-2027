@@ -29,3 +29,4 @@ def pile(layers, out, W=750, H=640):
         im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), (px + 6, py + 12)); im.alpha_composite(p, (px, py))
     im.save(os.path.join(D, out), optimize=True); print(out, im.size)
 pile([('square', 300, 560, 170), ('hole', 400, 220, 175), ('bolster', 330, 190, 450), ('heat', 330, 470, 400), ('stand', 120, 650, 545)], 'pile_mogu.png')
+pile([('dakiM', 470, 300, 150), ('dakiS', 250, 590, 190), ('multi', 210, 140, 330), ('kotsuban', 270, 400, 380), ('neck', 300, 610, 420), ('eye', 270, 200, 540)], 'pile_osama.png', H=650)
