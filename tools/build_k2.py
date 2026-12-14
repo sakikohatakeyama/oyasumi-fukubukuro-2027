@@ -33,7 +33,8 @@ def head():
 '''
 
 def price_box(st, en_lab):
-    lst = ''.join(f'<li>{I[k]["name"]}{"（" + I[k]["sub"] + "）" if I[k]["sub"] and k in ("dakiS", "dakiM") else ""}</li>' for k in st['items'])
+    LS = {'dakiS': '（スリムサイズ）', 'dakiM': '（Mサイズ・パイルブルー）'}
+    lst = ''.join(f'<li>{I[k]["name"]}{LS.get(k, "")}</li>' for k in st['items'])
     nt = f'<p class="pb__note">※{st["note"]}</p>' if st['note'] else ''
     return (f'<div class="pb"><p class="pb__catch"><small>{en_lab}</small>これ全部届く！</p>'
             f'<div class="pb__card"><span class="pb__off"><b>{st["off"]}<small>%</small></b>OFF</span><ul class="pb__list">{lst}</ul>'

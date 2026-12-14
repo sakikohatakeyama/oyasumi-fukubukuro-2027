@@ -125,50 +125,9 @@ h2, h3, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; } img { 
 .lk a { display: block; padding: 18px 10px; background: #E60012; color: #fff; border-radius: 999px; text-decoration: none; font-weight: 900; font-size: 18px; line-height: 1.4; }
 .lk a small { display: block; font-family: "Num", sans-serif; font-size: 11px; letter-spacing: .24em; font-weight: 500; }
 .lk p { margin-top: 16px; font-size: 12px; line-height: 1.7; color: #6a5d55; text-align: left; }
-/* 12/14 王様はMOGUより高級感：深い紅×金・見出し明朝 */
-:root { --beni: #B5000F; --beni-d: #6A0710; --gold: #D9B45E; --gold-l: #F3DE9F; --goldg: linear-gradient(135deg, #B8873A, #F3DE9F 45%, #C99A45 70%, #F0D58C); --min: "Hiragino Mincho ProN", "Yu Mincho", serif; }
-.fv, .last, .end { background-color: var(--beni); }
-.sh, .set, .it { background: var(--beni); }
-.top { background: var(--goldg); }
-.top__lim { background: var(--beni-d); font-family: var(--min); font-weight: 600; letter-spacing: .12em; }
-.top__date { font-family: var(--min); font-weight: 600; color: var(--beni-d); }
-.bag__b { background: var(--beni-d); outline: 2px solid var(--gold); outline-offset: -8px; }
-.bag__h path { stroke: var(--gold); }
-.bag__s { font-family: var(--min); font-weight: 600; color: var(--gold-l); }
-.bag__t { font-family: var(--min); font-weight: 600; }
-.bag__t span { background: var(--goldg); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.bag__en { color: var(--gold-l); }
-.bag__cnt { background: var(--goldg); color: var(--beni-d); font-family: var(--min); }
-.pb__catch { font-family: var(--min); font-weight: 600; text-shadow: none; }
-.pb__catch small { color: var(--gold-l); font-family: "Hiragino Sans", sans-serif; font-weight: 700; letter-spacing: .06em; }
-.pb__card { background: #FFFBF3; border-radius: 4px; outline: 1.5px solid var(--gold); outline-offset: -7px; }
-.pb__list li::before { content: "◆"; color: var(--gold); }
-.pb__off { background: var(--goldg); color: var(--beni-d); border: 0; box-shadow: 0 4px 10px rgba(60,0,0,.3); font-family: var(--min); }
-.pb__pr { color: var(--beni); }
-.pb__pr i { border-color: var(--beni); color: var(--beni); }
-.sh h2 { font-family: var(--min); font-weight: 600; letter-spacing: .08em; }
-.sh__v { border-color: var(--gold); } .sh__v::after { background: var(--beni); border-color: var(--gold); }
-.set__lab { background: var(--goldg); color: var(--beni-d); border-radius: 2px; font-family: var(--min); font-weight: 600; }
-.ume span { color: var(--beni); }
-.ume svg circle { fill: #FFFBF3; }
-.it__tag { background: var(--goldg); color: var(--beni-d); border-radius: 2px; }
-.it__nm h3 { font-family: var(--min); font-weight: 600; font-size: 23px; }
-.it__nm .en { border-color: var(--gold); color: var(--gold-l); }
-.it__nm .sub { color: var(--gold-l); }
+/* レイアウト調整（高級感の色・明朝は12/14にやめた） */
 .it__hd > .it__cut { flex: 0 0 44%; width: 44%; }
-.rnd { background: #FFFBF3; border-radius: 4px; outline: 1.5px solid var(--gold); outline-offset: -6px; }
-.rnd__t { font-family: var(--min); font-weight: 600; color: var(--beni); }
-.info { background: var(--beni-d); }
-.info h2, .cau h2 { font-family: var(--min); font-weight: 600; }
-.info h2::after, .cau h2::after { background: var(--gold); height: 2px; width: 60px; }
-.info dt { color: var(--gold-l); opacity: 1; }
-.cau { background: #FBF5EA; }
-.cau ul { border-radius: 4px; }
-.cau li::before { background: var(--gold); }
-.end__v { font-family: var(--min); font-weight: 600; text-shadow: none; }
-.lk { background: #FBF5EA; }
-.lk a { background: var(--beni-d); border-radius: 2px; font-family: var(--min); font-weight: 600; outline: 1px solid var(--gold); outline-offset: -5px; }
-.it__nm h3 small { display: block; font-size: 14px; color: var(--gold-l); letter-spacing: .1em; }
+.it__nm h3 small { display: block; font-size: 14px; color: #FFE9A8; letter-spacing: .1em; }
 .it__nm h3 { font-size: 24px; letter-spacing: .02em; }
 .end__v { position: relative; z-index: 3; }
 .end__r > img { margin-left: 10px; }
