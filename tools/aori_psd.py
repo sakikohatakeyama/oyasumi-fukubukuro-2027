@@ -1,10 +1,11 @@
-# あおりセクションを、背景（文字なし画像）＋文字レイヤーのPSDに（幅1000px）
+# セクションを（既定はあおり）、背景（文字なし画像）＋文字レイヤーのPSDに（幅1000px）
 import os, sys, json, re, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'PSD_ブロック'); os.makedirs(OUT, exist_ok=True)
 TMP = sys.argv[1]; os.makedirs(TMP, exist_ok=True)
-K = 1000 / 375; url = 'file://' + os.path.join(ROOT, 'aori.html'); sid = 'aori'; name = '王様_あおり'
-jf = os.path.join(TMP, 'aori.json'); bg = os.path.join(TMP, 'aori_bg.png')
+HTML, SID, NAME = (sys.argv[2:5] + ['aori.html', 'aori', '王様_あおり'][len(sys.argv[2:5]):])
+K = 1000 / 375; url = 'file://' + os.path.join(ROOT, HTML); sid = SID; name = NAME
+jf = os.path.join(TMP, sid + '.json'); bg = os.path.join(TMP, sid + '_bg.png')
 subprocess.run(['node', os.path.join(ROOT, 'tools', 'sec_layout.mjs'), url, sid, jf], check=True)
 subprocess.run(['node', os.path.join(ROOT, 'tools', 'sec_shot.mjs'), url, sid, bg, str(K), '1'], check=True)
 def rgba(s):
@@ -37,6 +38,6 @@ doc.saveAs(new File(OUTF + ".psd"), new PhotoshopSaveOptions(), true);
 var jo = new JPEGSaveOptions(); jo.quality = 10; doc.saveAs(new File(OUTF + "_確認.jpg"), jo, true); doc.close(SaveOptions.DONOTSAVECHANGES);
 "ok " + IT.length;
 ''' % (json.dumps(items, ensure_ascii=False), json.dumps(os.path.join(OUT, name), ensure_ascii=False), json.dumps(bg))
-jp = os.path.join(TMP, 'aori_psd.jsx'); open(jp, 'w', encoding='utf-8').write(jsx)
+jp = os.path.join(TMP, sid + '_psd.jsx'); open(jp, 'w', encoding='utf-8').write(jsx)
 r = subprocess.run(['osascript', '-e', f'tell application "Adobe Photoshop 2026" to do javascript (read POSIX file "{jp}" as «class utf8»)'], capture_output=True, text=True)
 print(r.stdout, r.stderr)
