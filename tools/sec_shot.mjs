@@ -1,5 +1,5 @@
 // セクションを指定倍率でPNGに（hide=1 で文字だけ消した背景用）
-// usage: node sec_shot.mjs <url> <sectionId> <out.png> <scale> [hide]
+// usage: node sec_shot.mjs <url> <sectionId> <out.png> <scale> [hide]  hide=1 文字だけ消す / hide=2 背景だけ
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 const [url, sid, out, scale, hide] = process.argv.slice(2);
@@ -16,6 +16,7 @@ const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i]
 await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 800, deviceScaleFactor: Number(scale), mobile: false });
 await send('Page.navigate', { url }); await sleep(2500);
 if (hide === '1') await send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend','<style>#${sid} *, #${sid} *::before, #${sid} *::after{color:transparent!important;text-shadow:none!important}</style>')` });
+if (hide === '2') await send('Runtime.evaluate', { expression: `document.head.insertAdjacentHTML('beforeend','<style>#${sid} > *{visibility:hidden!important}</style>')` });
 await sleep(300);
 const r = (await send('Runtime.evaluate', { expression: `JSON.stringify(document.getElementById('${sid}').getBoundingClientRect())`, returnByValue: true })).result.result.value;
 const b = JSON.parse(r);
