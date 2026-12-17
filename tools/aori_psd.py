@@ -39,5 +39,5 @@ var jo = new JPEGSaveOptions(); jo.quality = 10; doc.saveAs(new File(OUTF + "_�
 "ok " + IT.length;
 ''' % (json.dumps(items, ensure_ascii=False), json.dumps(os.path.join(OUT, name), ensure_ascii=False), json.dumps(bg))
 jp = os.path.join(TMP, sid + '_psd.jsx'); open(jp, 'w', encoding='utf-8').write(jsx)
-r = subprocess.run(['osascript', '-e', f'tell application "Adobe Photoshop 2026" to do javascript (read POSIX file "{jp}" as «class utf8»)'], capture_output=True, text=True)
+r = subprocess.run(['osascript', '-e', f'with timeout of 1500 seconds\ntell application "Adobe Photoshop 2026" to do javascript (read POSIX file "{jp}" as «class utf8»)\nend timeout'], capture_output=True, text=True)
 print(r.stdout, r.stderr)

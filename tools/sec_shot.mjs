@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 const [url, sid, out, scale, hide] = process.argv.slice(2);
 const port = 9333 + Math.floor(Math.random() * 300);
-const prof = fs.mkdtempSync('/private/tmp/claude-501/s/351281412776/scratchpad/chrome-');
+const prof = fs.mkdtempSync((process.env.TMPDIR || '/tmp/') + 'chrome-');
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--hide-scrollbars', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws;
