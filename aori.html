@@ -11,72 +11,96 @@
 body { background: #e9e4de; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; color: #222; }
 .wrap { max-width: 375px; margin: 0 auto; overflow: hidden; }
 
-/* 12/17 作り直し：要素を「完売実績 → 福袋の告知 → 抱き枕が必ず入る＋62%OFF → 赤字覚悟」の4段に整理。
-   色は赤・白・黄の3色だけ、金グラデ・和柄市松・丸バッジの重ね盛りをやめる */
+/* 12/17 作り直し2：2024年の完売実績はやめ、「タイトル → ○円相当が○円（A・B） → 3つのポイント → 赤字覚悟」。
+   色は赤・白・黄の3色だけ */
 .ao { position: relative; padding: 34px 0 40px; text-align: center; color: #fff;
   background:
     radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.2'%3E%3Cg id='s'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3Ccircle cx='30' cy='30' r='21'/%3E%3Ccircle cx='30' cy='30' r='14'/%3E%3Ccircle cx='30' cy='30' r='7'/%3E%3C/g%3E%3Cuse href='%23s' x='-30' y='-15'/%3E%3Cuse href='%23s' x='30' y='-15'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 60px 30px,
     #D3001A; }
 
-/* 1. 完売実績 */
-.ao__kick { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: .08em; }
-.ao__kick::before, .ao__kick::after { content: ""; width: 34px; height: 1px; background: #FFE066; }
-.ao__sold { display: flex; align-items: baseline; justify-content: center; margin-top: 2px; line-height: 1; }
-.ao__sold .n { font-family: "Num", sans-serif; font-weight: 600; font-size: 118px; color: #FFE066; letter-spacing: -.02em; }
-.ao__sold .u { font-weight: 900; font-size: 40px; color: #FFE066; margin-left: 2px; }
-.ao__sold .t { font-weight: 900; font-size: 40px; margin-left: 6px; }
-
-/* 2. 今年も販売 */
-.ao__hr { width: 300px; height: 1px; margin: 26px auto 0; background: rgba(255,255,255,.45); }
-.ao__otoku { margin-top: 22px; font-weight: 800; font-size: 17px; letter-spacing: .12em; color: #FFE066; }
-.ao__ttl { margin-top: 6px; font-weight: 900; font-size: 46px; line-height: 1.1; letter-spacing: .02em; }
+/* 1. タイトル */
+.ao__otoku { font-weight: 800; font-size: 17px; letter-spacing: .12em; color: #FFE066; }
+.ao__ttl { margin-top: 6px; font-weight: 900; font-size: 48px; line-height: 1.1; letter-spacing: .02em; }
 .ao__ttl2 { margin-top: 10px; font-weight: 900; font-size: 22px; letter-spacing: .1em; }
-.ao__tags { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-.ao__tags span { display: block; padding: 6px 14px; border: 1.5px solid #FFE066; color: #FFE066; font-weight: 800; font-size: 14px; line-height: 1.3; letter-spacing: .08em; }
+.ao__tags { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+.ao__tags span { display: block; padding: 6px 10px; border: 1.5px solid #FFE066; color: #FFE066; font-weight: 800; font-size: 13px; line-height: 1.3; letter-spacing: .06em; }
 
-/* 3. 白いカード：抱き枕が必ず入る ＋ 62%OFF */
-.ao__card { position: relative; margin: 30px 18px 0; padding: 26px 16px 22px; background: #fff; color: #1a1a1a; border-radius: 6px; }
-.ao__card .l1 { font-weight: 800; font-size: 15px; letter-spacing: .06em; color: #555; }
-.ao__card .l2 { margin-top: 4px; font-weight: 900; font-size: 22px; letter-spacing: .04em; }
-.ao__card .l3 { margin-top: 2px; font-weight: 900; font-size: 22px; letter-spacing: .04em; }
-.ao__card .l3 b { font-size: 40px; color: #D3001A; letter-spacing: .02em; }
-.ao__daki { display: block; width: 300px; margin: 8px auto 0; }
-.ao__line { height: 1px; margin: 18px 0 0; background: repeating-linear-gradient(90deg, #D3001A 0 4px, transparent 4px 8px); }
-.ao__off { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; }
-.ao__off .a { font-weight: 900; font-size: 17px; line-height: 1.3; text-align: left; }
-.ao__off .b { font-family: "Num", sans-serif; font-weight: 600; font-size: 78px; line-height: .9; color: #D3001A; letter-spacing: -.02em; }
-.ao__off .c { font-family: "Num", sans-serif; font-weight: 600; font-size: 30px; line-height: 1; color: #D3001A; text-align: left; }
-.ao__off .c small { display: block; font-size: 30px; }
-.ao__cho { margin-top: 10px; font-weight: 900; font-size: 20px; letter-spacing: .06em; }
-.ao__cho em { font-style: normal; color: #D3001A; }
-.ao__note { margin-top: 8px; font-size: 11px; line-height: 1.5; color: #777; }
+/* 2. 金額で見せる */
+.ao__zoro { margin-top: 30px; font-weight: 800; font-size: 14px; letter-spacing: .1em; }
+.ao__zoro b { color: #FFE066; }
+.ao__price { margin: 10px 18px 0; padding: 6px 16px 16px; background: #fff; color: #1a1a1a; border-radius: 6px; }
+.ao__row { padding: 16px 0 14px; border-bottom: 1px dashed #D3001A; }
+.ao__row:last-of-type { border-bottom: 0; }
+.ao__row .lb { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ao__row .lb span { display: block; padding: 3px 10px; background: #1a1a1a; color: #fff; font-weight: 800; font-size: 14px; line-height: 1.3; letter-spacing: .06em; }
+.ao__row .lb em { font-style: normal; font-weight: 700; font-size: 13px; color: #555; }
+.ao__row .was { margin-top: 8px; font-weight: 700; font-size: 14px; color: #555; letter-spacing: .02em; }
+.ao__row .was b { font-family: "Num", sans-serif; font-weight: 600; font-size: 22px; color: #1a1a1a; margin: 0 1px; }
+.ao__row .now { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; }
+.ao__row .now .ar { font-size: 14px; color: #D3001A; }
+.ao__row .now .y { font-family: "Num", sans-serif; font-weight: 600; font-size: 58px; line-height: 1; color: #D3001A; letter-spacing: -.01em; }
+.ao__row .now .y small { font-family: "Hiragino Sans", sans-serif; font-weight: 900; font-size: 22px; margin-left: 2px; }
+.ao__row .now .off { width: 58px; height: 58px; padding-top: 11px; border-radius: 50%; background: #D3001A; color: #fff; line-height: 1; }
+.ao__row .now .off .n { font-family: "Num", sans-serif; font-weight: 600; font-size: 22px; }
+.ao__row .now .off .n small { font-size: 12px; }
+.ao__row .now .off .o { font-family: "Num", sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .06em; }
+.ao__note { margin-top: 8px; font-size: 10.5px; line-height: 1.55; color: #777; text-align: left; }
+
+/* 3. 3つのポイント */
+.ao__pt-ttl { margin-top: 36px; font-weight: 900; font-size: 22px; letter-spacing: .08em; }
+.ao__pt-ttl small { display: block; font-size: 14px; letter-spacing: .12em; color: #FFE066; margin-bottom: 4px; }
+.ao__pt { display: flex; align-items: center; gap: 8px; margin: 12px 18px 0; padding: 14px 10px 14px 16px; background: #fff; color: #1a1a1a; border-radius: 6px; text-align: left; min-height: 128px; }
+.ao__pt:first-of-type { margin-top: 16px; }
+.ao__pt .tx { flex: 1; }
+.ao__pt .no { font-family: "Num", sans-serif; font-weight: 600; font-size: 28px; line-height: 1; color: #D3001A; }
+.ao__pt .s { margin-top: 6px; font-weight: 800; font-size: 12.5px; line-height: 1.4; color: #555; }
+.ao__pt .m { margin-top: 2px; font-weight: 900; font-size: 19px; line-height: 1.35; }
+.ao__pt .m b { color: #D3001A; }
+.ao__pt img { display: block; flex: none; object-fit: contain; }
+.ao__pt .i1 { width: 128px; }
+.ao__pt .i2 { width: 92px; }
+.ao__pt .i3 { width: 120px; }
 
 /* 4. 赤字覚悟 */
-.ao__msg { margin-top: 32px; font-weight: 700; font-size: 15px; line-height: 1.9; letter-spacing: .04em; }
+.ao__msg { margin-top: 34px; font-weight: 700; font-size: 15px; line-height: 1.9; letter-spacing: .04em; }
 .ao__red { display: inline-block; margin-top: 14px; padding: 8px 16px 10px; background: #FFE066; color: #B0000F; font-weight: 900; font-size: 27px; line-height: 1.2; letter-spacing: .04em; }
 </style>
 </head>
 <body><div class="wrap">
 <section class="ao" id="aori">
-  <p class="ao__kick">2024年1月の販売時は</p>
-  <p class="ao__sold"><span class="n">2</span><span class="u">分</span><span class="t">で完売！</span></p>
-
-  <div class="ao__hr"></div>
   <p class="ao__otoku">＼ オトクすぎる ／</p>
   <h2 class="ao__ttl">王様の福袋</h2>
   <p class="ao__ttl2">2027年も販売！</p>
-  <div class="ao__tags"><span>数量限定</span><span>早いもの勝ち</span></div>
+  <div class="ao__tags"><span>数量限定</span><span>早いもの勝ち</span><span>送料無料</span></div>
 
-  <div class="ao__card">
-    <p class="l1">普段は値引きされない</p>
-    <p class="l2">王様シリーズの</p>
-    <p class="l3"><b>抱き枕</b>が必ず入る</p>
-    <img class="ao__daki" src="images/c-dakiM.png" alt="王様の抱き枕">
-    <div class="ao__line"></div>
-    <div class="ao__off"><p class="a">最大</p><p class="b">62</p><p class="c">%<small>OFF</small></p></div>
-    <p class="ao__cho"><em>超</em>お得な福袋！！</p>
-    <p class="ao__note">※割引率は中身の通常価格の合計に対して（福袋A）</p>
+  <p class="ao__zoro">お正月にうれしい<b>ゾロ目価格</b>で</p>
+  <div class="ao__price">
+    <div class="ao__row">
+      <p class="lb"><span>福袋A</span><em>3点セット</em></p>
+      <p class="was">中身の通常価格の合計<b>17,660</b>円相当が</p>
+      <div class="now"><p class="ar">▶</p><p class="y">6,666<small>円</small></p><div class="off"><p class="n">62<small>%</small></p><p class="o">OFF</p></div></div>
+    </div>
+    <div class="ao__row">
+      <p class="lb"><span>福袋B</span><em>5点セット</em></p>
+      <p class="was">中身の通常価格の合計<b>22,710</b>円相当が</p>
+      <div class="now"><p class="ar">▶</p><p class="y">11,111<small>円</small></p><div class="off"><p class="n">51<small>%</small></p><p class="o">OFF</p></div></div>
+    </div>
+    <p class="ao__note">※価格はすべて税込・送料無料です。<br>※％OFFは中身の通常価格の合計からの割引率です。福袋Bのマルチ枕は非売品のため、合計に含めていません。</p>
+  </div>
+
+  <h3 class="ao__pt-ttl"><small>POINT</small>うれしい3つのポイント</h3>
+  <div class="ao__pt">
+    <div class="tx"><p class="no">01</p><p class="s">普段は値引きされない</p><p class="m">王様シリーズの<br><b>抱き枕</b>が必ず入る</p></div>
+    <img class="i1" src="images/c-dakiS.png" alt="王様の抱き枕">
+  </div>
+  <div class="ao__pt">
+    <div class="tx"><p class="no">02</p><p class="s">福袋でしか手に入らない</p><p class="m"><b>非売品</b>の<br>マルチ枕入り<span style="font-size:13px">（福袋B）</span></p></div>
+    <img class="i2" src="images/c-multi.png" alt="王様のマルチ枕">
+  </div>
+  <div class="ao__pt">
+    <div class="tx"><p class="no">03</p><p class="s">中身はすべて公開</p><p class="m"><b>何が届くか</b><br>わかる福袋</p></div>
+    <img class="i3" src="images/line_osama.png" alt="福袋の中身">
   </div>
 
   <p class="ao__msg">一人でも多くの方に王様シリーズを<br>使っていただきたいという想いから…</p>
